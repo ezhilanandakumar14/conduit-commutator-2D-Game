@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900">
+  <defs>
+    <linearGradient id="skinN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0c7b4"/><stop offset="60%" stop-color="#d2a28d"/><stop offset="100%" stop-color="#a2715d"/>
+    </linearGradient>
+    <linearGradient id="hairN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c2438"/><stop offset="55%" stop-color="#191622"/><stop offset="100%" stop-color="#0d0c12"/>
+    </linearGradient>
+    <linearGradient id="suitN" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#35383a"/><stop offset="55%" stop-color="#202325"/><stop offset="100%" stop-color="#121416"/>
+    </linearGradient>
+    <linearGradient id="violetGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d5a6ff"/><stop offset="50%" stop-color="#a56bdb"/><stop offset="100%" stop-color="#603191"/>
+    </linearGradient>
+    <filter id="plasmaGlowN" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softShadowN" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.48"/>
+    </filter>
+  </defs>
+  <g filter="url(#softShadowN)">
+    <!-- Lightweight Twin-Capacitor Pack -->
+    <rect x="148" y="186" width="124" height="144" rx="18" fill="#181a1d" stroke="#a56bdb" stroke-width="2.5"/>
+    <rect x="160" y="198" width="18" height="96" rx="8" fill="url(#violetGlow)" filter="url(#plasmaGlowN)"/>
+    <rect x="242" y="198" width="18" height="96" rx="8" fill="url(#violetGlow)" filter="url(#plasmaGlowN)"/>
+
+    <!-- Legs / Streamlined Charcoal Tech Suit -->
+    <path d="M160 434 L144 696 L186 698 L206 502 L222 502 L244 696 L288 690 L262 434 Z" fill="url(#suitN)" stroke="#0f1113" stroke-width="2.5"/>
+    <!-- Violet Plasma Conduit Leg Seams -->
+    <path d="M168 456 L154 684 M254 456 L274 680" fill="none" stroke="#a56bdb" stroke-width="3.5" filter="url(#plasmaGlowN)"/>
+    <path d="M150 562 L192 564 L188 598 L146 596 Z" fill="#2b2d33" stroke="#985b36" stroke-width="1.6"/>
+    <path d="M236 562 L278 560 L282 594 L240 596 Z" fill="#2b2d33" stroke="#985b36" stroke-width="1.6"/>
+
+    <!-- High-Tech Sleek Boots -->
+    <path d="M142 690 L188 694 L190 832 L126 842 Q114 842 116 826 L132 782 Z" fill="#17191c" stroke="#0d0e10" stroke-width="2.5"/>
+    <path d="M242 688 L290 684 L308 824 Q316 838 300 844 L238 842 Z" fill="#17191c" stroke="#0d0e10" stroke-width="2.5"/>
+    <path d="M146 720 L186 720 M246 718 L286 718" stroke="#a56bdb" stroke-width="4" filter="url(#plasmaGlowN)"/>
+    <path d="M114 834 L192 834 L192 846 L112 846 Z" fill="#2c2438"/>
+    <path d="M236 834 L314 834 L314 846 L236 846 Z" fill="#2c2438"/>
+
+    <!-- Back Arm -->
+    <path d="M254 196 L298 302 L288 408 L260 404 L262 312 L238 234 Z" fill="url(#suitN)" stroke="#0f1113" stroke-width="2.2"/>
+    <line x1="274" y1="226" x2="278" y2="390" stroke="#a56bdb" stroke-width="3" filter="url(#plasmaGlowN)"/>
+    <!-- Conductive fingerless glove -->
+    <path d="M260 398 L290 400 L294 444 L274 456 L258 438 Z" fill="#23202a" stroke="#a56bdb" stroke-width="1.6"/>
+
+    <!-- Torso / Futuristic Charcoal Tech-Suit -->
+    <path d="M150 186 Q210 174 270 186 L278 306 L262 436 L158 436 L142 306 Z" fill="url(#suitN)" stroke="#0f1113" stroke-width="2.5"/>
+    <!-- High tech collar & copper/violet chest core -->
+    <path d="M180 176 L210 218 L240 176 L230 162 L190 162 Z" fill="#282b30" stroke="#a56bdb" stroke-width="1.8"/>
+    <polygon points="210,236 226,258 210,282 194,258" fill="url(#violetGlow)" filter="url(#plasmaGlowN)"/>
+    <path d="M162 214 L194 258 L174 416 M258 214 L226 258 L246 416" fill="none" stroke="#a56bdb" stroke-width="3" filter="url(#plasmaGlowN)"/>
+    <!-- Copper accent belt -->
+    <rect x="152" y="408" width="116" height="20" rx="5" fill="#252126" stroke="#985b36" stroke-width="2"/>
+    <circle cx="210" cy="418" r="8" fill="url(#violetGlow)"/>
+
+    <!-- Front Arm -->
+    <path d="M154 196 L108 308 L122 414 L150 408 L146 316 L170 234 Z" fill="url(#suitN)" stroke="#0f1113" stroke-width="2.2"/>
+    <line x1="142" y1="224" x2="132" y2="392" stroke="#a56bdb" stroke-width="3" filter="url(#plasmaGlowN)"/>
+    <path d="M118 396 L150 394 L152 444 L132 458 L114 442 Z" fill="#23202a" stroke="#a56bdb" stroke-width="1.6"/>
+
+    <!-- Neck & Head -->
+    <path d="M194 142 L226 142 L230 184 Q210 196 190 184 Z" fill="url(#skinN)"/>
+    <path d="M178 84 Q178 48 212 48 Q244 48 244 86 L242 120 Q238 148 212 154 Q184 148 178 120 Z" fill="url(#skinN)" stroke="#926350" stroke-width="1.5"/>
+    <!-- Sharp confident eyes & features -->
+    <path d="M189 92 Q200 87 209 92 M222 91 Q233 87 240 91" fill="none" stroke="#1c1824" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="200" cy="100" rx="6.5" ry="4" fill="#f4f0e8"/>
+    <circle cx="201" cy="100" r="2.8" fill="#6a3fa0"/>
+    <circle cx="202" cy="99" r="1" fill="#ffffff"/>
+    <ellipse cx="231" cy="100" rx="6" ry="4" fill="#f4f0e8"/>
+    <circle cx="232" cy="100" r="2.8" fill="#6a3fa0"/>
+    <circle cx="233" cy="99" r="1" fill="#ffffff"/>
+    <path d="M214 98 L217 118 L210 122" fill="none" stroke="#a2715d" stroke-width="2" stroke-linecap="round"/>
+    <path d="M202 134 Q214 137 224 133" fill="none" stroke="#8c4e5b" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Asymmetrical sleek bob haircut with electric-violet streak -->
+    <path d="M168 128 Q166 56 204 40 Q242 36 250 78 Q248 112 242 126 Q240 82 222 68 Q194 68 184 128 Z" fill="url(#hairN)" stroke="#0d0c12" stroke-width="1.5"/>
+    <path d="M196 46 Q180 78 182 122" fill="none" stroke="#a56bdb" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+  </g>
+</svg>

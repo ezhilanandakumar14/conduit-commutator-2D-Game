@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900">
+  <defs>
+    <linearGradient id="skinM" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5ae87"/><stop offset="60%" stop-color="#c68961"/><stop offset="100%" stop-color="#945b3a"/>
+    </linearGradient>
+    <linearGradient id="hairM" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#3c2820"/><stop offset="55%" stop-color="#1e1411"/><stop offset="100%" stop-color="#0e0908"/>
+    </linearGradient>
+    <linearGradient id="orangeJacket" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffa94d"/><stop offset="50%" stop-color="#ff8c32"/><stop offset="100%" stop-color="#b44f1c"/>
+    </linearGradient>
+    <linearGradient id="darkShirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2e3230"/><stop offset="100%" stop-color="#181b1a"/>
+    </linearGradient>
+    <linearGradient id="pantsM" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b2e2c"/><stop offset="60%" stop-color="#1d201e"/><stop offset="100%" stop-color="#121413"/>
+    </linearGradient>
+    <linearGradient id="bootM" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b3633"/><stop offset="100%" stop-color="#151413"/>
+    </linearGradient>
+    <filter id="softShadowM" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#softShadowM)">
+    <!-- High Ponytail flowing behind head -->
+    <path d="M174 62 Q126 68 112 130 Q106 168 124 205 Q142 162 152 122 Q162 96 178 82 Z" fill="url(#hairM)" stroke="#0e0908" stroke-width="2"/>
+    <path d="M126 112 Q118 148 128 182" fill="none" stroke="#5a3f33" stroke-width="2.5" opacity="0.6"/>
+
+    <!-- Diagnostic Satchel -->
+    <rect x="136" y="340" width="52" height="72" rx="10" fill="#232624" stroke="#f5c451" stroke-width="2"/>
+    <circle cx="152" cy="364" r="5" fill="#ff8c32"/>
+
+    <!-- Athletic Legs / Dark Trousers -->
+    <path d="M158 438 L142 695 L188 698 L206 502 L222 502 L244 696 L290 690 L264 438 Z" fill="url(#pantsM)" stroke="#0f1110" stroke-width="2.5"/>
+    <!-- Orange safety strips & knee reinforcement -->
+    <path d="M148 566 L194 568 L190 606 L144 604 Z" fill="#282c2a" stroke="#ff8c32" stroke-width="1.8"/>
+    <path d="M236 566 L282 564 L286 602 L240 604 Z" fill="#282c2a" stroke="#ff8c32" stroke-width="1.8"/>
+    <rect x="234" y="488" width="44" height="12" rx="3" fill="#985b36"/>
+
+    <!-- Sleek Agile Boots -->
+    <path d="M140 690 L190 694 L192 830 L126 842 Q112 842 114 826 L130 782 Z" fill="url(#bootM)" stroke="#111" stroke-width="2.5"/>
+    <path d="M112 830 L194 830 L194 846 L110 846 Z" fill="#121212"/>
+    <path d="M242 688 L292 684 L310 822 Q320 838 302 844 L238 842 Z" fill="url(#bootM)" stroke="#111" stroke-width="2.5"/>
+    <path d="M236 832 L316 830 L318 846 L236 846 Z" fill="#121212"/>
+    <rect x="142" y="726" width="48" height="8" rx="2" fill="#ff8c32"/>
+    <rect x="246" y="724" width="48" height="8" rx="2" fill="#ff8c32"/>
+
+    <!-- Back Arm -->
+    <path d="M254 198 L298 304 L288 408 L260 404 L262 312 L238 236 Z" fill="url(#orangeJacket)" stroke="#6e2e10" stroke-width="2.2"/>
+    <path d="M260 398 L290 400 L296 446 Q290 464 276 464 L260 456 L256 428 Z" fill="#222523" stroke="#ff8c32" stroke-width="1.8"/>
+
+    <!-- Torso: Dark compression shirt + Open Orange Safety Jacket -->
+    <path d="M158 188 L262 188 L256 438 L164 438 Z" fill="url(#darkShirt)"/>
+    <!-- Glowing badge / telemetry indicator on inner shirt -->
+    <rect x="196" y="246" width="28" height="10" rx="3" fill="#f5c451" opacity="0.9"/>
+    <!-- Left & Right open orange jacket panels -->
+    <path d="M150 186 L192 188 L184 434 L144 428 L138 308 Z" fill="url(#orangeJacket)" stroke="#7a3210" stroke-width="2.2"/>
+    <path d="M270 186 L228 188 L236 434 L274 428 L280 308 Z" fill="url(#orangeJacket)" stroke="#7a3210" stroke-width="2.2"/>
+    <!-- Jacket lapel collar & dark shoulder stripes -->
+    <path d="M148 186 L186 224 L194 188 Z" fill="#b8b5ac" stroke="#542d32" stroke-width="1.5"/>
+    <path d="M272 186 L234 224 L226 188 Z" fill="#b8b5ac" stroke="#542d32" stroke-width="1.5"/>
+    <!-- Utility Belt -->
+    <rect x="150" y="408" width="120" height="22" rx="5" fill="#1e2120" stroke="#f5c451" stroke-width="2"/>
+    <rect x="198" y="405" width="24" height="28" rx="4" fill="#b8b5ac" stroke="#181818" stroke-width="1.8"/>
+
+    <!-- Front Arm -->
+    <path d="M154 198 L108 310 L122 414 L152 408 L146 318 L170 236 Z" fill="url(#orangeJacket)" stroke="#7a3210" stroke-width="2.2"/>
+    <rect x="116" y="382" width="34" height="12" rx="3" fill="#b8b5ac"/>
+    <!-- Tactical Glove -->
+    <path d="M116 396 L152 394 L154 446 Q146 464 128 462 L114 448 Z" fill="#232624" stroke="#111" stroke-width="2"/>
+
+    <!-- Neck & Head -->
+    <path d="M194 142 L226 142 L230 186 Q210 198 190 186 Z" fill="url(#skinM)"/>
+    <path d="M178 84 Q178 48 212 48 Q244 48 244 86 L242 120 Q238 148 212 156 Q184 148 178 120 Z" fill="url(#skinM)" stroke="#854f32" stroke-width="1.5"/>
+    <!-- Facial features -->
+    <path d="M189 92 Q200 86 209 92 M222 91 Q233 86 240 91" fill="none" stroke="#1e1411" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="200" cy="100" rx="6.5" ry="4.2" fill="#f4f0e8"/>
+    <circle cx="201" cy="100" r="2.8" fill="#2b1b13"/>
+    <circle cx="202" cy="99" r="1.1" fill="#ffffff"/>
+    <ellipse cx="231" cy="100" rx="6" ry="4.2" fill="#f4f0e8"/>
+    <circle cx="232" cy="100" r="2.8" fill="#2b1b13"/>
+    <circle cx="233" cy="99" r="1.1" fill="#ffffff"/>
+    <path d="M214 99 L217 118 L210 122" fill="none" stroke="#945b3a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M202 134 Q214 139 225 133" fill="none" stroke="#9e4d3a" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- Sleek parted hair framing face -->
+    <path d="M172 96 Q172 44 212 40 Q246 42 248 84 Q240 62 218 62 Q196 64 182 88 Z" fill="url(#hairM)" stroke="#0e0908" stroke-width="1.5"/>
+    <circle cx="176" cy="64" r="6" fill="#ff8c32"/>
+  </g>
+</svg>

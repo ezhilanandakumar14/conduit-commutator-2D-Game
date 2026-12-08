@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CONDUIT COMMUTATOR</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ui/logo_emblem.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Main 2.5D Gameplay & Animated Menu Canvas -->
+    <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+    <!-- Subtle Vignette & Industrial Scanline Overlay -->
+    <div id="atmosphere-overlay" aria-hidden="true"></div>
+
+    <!-- ==================== 1. MAIN MENU SCREEN ==================== -->
+    <section id="screen-menu" class="ui-screen active" aria-label="Main Menu">
+      <div class="menu-layout">
+        <div class="menu-left">
+          <div class="brand-header">
+            <img src="assets/ui/logo_emblem.svg" alt="Conduit Commutator Emblem" class="brand-emblem" />
+            <div class="brand-titles">
+              <span class="brand-kicker">SUBSTATION RELAY PROTOCOL // MK-IV</span>
+              <h1 class="game-logo">
+                <span class="logo-top">CONDUIT</span>
+                <span class="logo-bottom">COMMUTATOR</span>
+              </h1>
+            </div>
+          </div>
+
+          <nav class="menu-nav" aria-label="Primary Menu">
+            <button id="btn-menu-play" class="metal-btn primary-btn" type="button">
+              <span class="btn-led"></span>
+              <span class="btn-label">PLAY GAME</span>
+            </button>
+            <button id="btn-menu-characters" class="metal-btn" type="button">
+              <span class="btn-led"></span>
+              <span class="btn-label">CHARACTER SELECTION</span>
+            </button>
+            <button id="btn-menu-settings" class="metal-btn" type="button">
+              <span class="btn-led"></span>
+              <span class="btn-label">SETTINGS</span>
+            </button>
+            <button id="btn-menu-help" class="metal-btn" type="button">
+              <span class="btn-led"></span>
+              <span class="btn-label">HELP / HOW TO PLAY</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="menu-right" aria-hidden="true">
+          <div class="hero-pedestal-glow"></div>
+          <img id="menu-hero-portrait" src="assets/characters/alex/portrait.svg" alt="Featured Protagonist" class="menu-hero-img" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. CHARACTER SELECTION SCREEN ==================== -->
+    <section id="screen-character" class="ui-screen" aria-label="Character Selection">
+      <div class="panel-frame wide-panel">
+        <header class="panel-header">
+          <div>
+            <span class="panel-tag">OPERATOR ROSTER</span>
+            <h2>SELECT SPECIALIST</h2>
+          </div>
+          <button id="btn-char-main-menu" class="metal-btn small-btn" type="button">MAIN MENU</button>
+        </header>
+
+        <div class="char-select-body">
+          <button id="btn-char-prev" class="arrow-btn" type="button" aria-label="Previous Character">&#9664;</button>
+
+          <div class="char-preview-stage">
+            <div class="char-stage-glow"></div>
+            <img id="char-portrait-img" src="assets/characters/alex/portrait.svg" alt="Character Portrait" class="char-portrait" />
+            <canvas id="char-anim-preview" width="220" height="240" aria-label="Animated character preview"></canvas>
+            <div id="char-lock-badge" class="lock-badge hidden">
+              <span class="lock-title">LOCKED</span>
+              <span id="char-unlock-req" class="lock-req">Complete Level 1 to unlock</span>
+            </div>
+          </div>
+
+          <div class="char-details-card">
+            <div class="char-title-row">
+              <h3 id="char-name">ALEX</h3>
+              <span id="char-role" class="role-chip">INDUSTRIAL EXPLORER</span>
+            </div>
+            <p id="char-desc" class="char-desc"></p>
+
+            <div class="ability-box">
+              <span class="ability-label">SPECIAL ABILITY</span>
+              <strong id="char-ability-name">Balanced Dynamics</strong>
+              <p id="char-ability-desc"></p>
+            </div>
+
+            <div class="stat-bars">
+              <div class="stat-row">
+                <span>MOBILITY</span>
+                <div class="stat-track"><div id="stat-speed" class="stat-fill"></div></div>
+              </div>
+              <div class="stat-row">
+                <span>RESISTANCE</span>
+                <div class="stat-track"><div id="stat-resist" class="stat-fill"></div></div>
+              </div>
+              <div class="stat-row">
+                <span>POWER SYNC</span>
+                <div class="stat-track"><div id="stat-sync" class="stat-fill"></div></div>
+              </div>
+            </div>
+
+            <div class="char-dots" id="char-dots"></div>
+
+            <div class="char-actions">
+              <button id="btn-char-select" class="metal-btn primary-btn" type="button">SELECT CHARACTER</button>
+            </div>
+          </div>
+
+          <button id="btn-char-next" class="arrow-btn" type="button" aria-label="Next Character">&#9654;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LEVEL SELECTION SCREEN ==================== -->
+    <section id="screen-level" class="ui-screen" aria-label="Level Selection">
+      <div class="panel-frame wide-panel">
+        <header class="panel-header">
+          <div>
+            <span class="panel-tag">SUBSTATION SECTORS</span>
+            <h2>SELECT SECTOR</h2>
+          </div>
+          <div class="header-actions">
+            <button id="btn-level-back-char" class="metal-btn small-btn" type="button">CHARACTERS</button>
+            <button id="btn-level-main-menu" class="metal-btn small-btn" type="button">MAIN MENU</button>
+          </div>
+        </header>
+
+        <div class="level-grid">
+          <article class="level-card" data-level="1">
+            <div class="level-thumb relay-thumb">
+              <span class="level-num">SECTOR 01</span>
+              <span class="level-diff">DIFFICULTY: EASY</span>
+            </div>
+            <div class="level-info">
+              <h3>LEVEL 1 – POWER STATION</h3>
+              <p>Explore the dark substation, collect 5 glowing energy cells, activate 3 electrical switches, jump or slide past simple hazards, and reach the main power control panel.</p>
+              <div class="level-meta">
+                <span>5 CELLS • 3 SWITCHES</span>
+                <span id="lvl1-best">BEST: 0 | STARS: 0/3</span>
+              </div>
+              <button id="btn-play-level-1" class="metal-btn primary-btn" type="button">ENTER POWER STATION</button>
+            </div>
+          </article>
+
+          <article class="level-card" id="card-level-2" data-level="2">
+            <div class="level-thumb shadow-thumb">
+              <span class="level-num">SECTOR 02</span>
+              <span class="level-diff">DIFFICULTY: MEDIUM</span>
+              <div id="lvl2-lock-overlay" class="level-lock-overlay">
+                <span>LOCKED</span>
+                <small>Complete Level 1 to unlock</small>
+              </div>
+            </div>
+            <div class="level-info">
+              <h3>LEVEL 2 – SHADOW SUBSTATION</h3>
+              <p>Collect 8 energy cells, activate 5 electrical switches, dodge electrical barriers, and reach the main control panel before time runs out while outrunning your 3-second trailing shadow.</p>
+              <div class="level-meta">
+                <span>8 CELLS • 5 SWITCHES</span>
+                <span id="lvl2-best">BEST: 0 | STARS: 0/3</span>
+              </div>
+              <button id="btn-play-level-2" class="metal-btn primary-btn" type="button">ENTER SHADOW SUBSTATION</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3B. INTERACTIVE PRE-LEVEL TUTORIAL ==================== -->
+    <section id="screen-tutorial" class="ui-screen modal-overlay" aria-label="Mission Briefing Tutorial">
+      <div class="panel-frame medium-panel tutorial-panel">
+        <header class="panel-header">
+          <div>
+            <span class="panel-tag">SUBSTATION BRIEFING // LEVEL 1</span>
+            <h2>RESTORE SUBSTATION POWER</h2>
+          </div>
+          <button id="btn-tut-skip" class="metal-btn small-btn" type="button">SKIP</button>
+        </header>
+
+        <p class="tut-story">
+          The main substation has lost power. Run through the corridor, collect glowing <strong>Energy Cells</strong>, throw <strong>Electrical Switches</strong>, dodge hazards, and activate the <strong>Main Power Control Panel</strong>!
+        </p>
+
+        <div class="tut-steps-grid">
+          <div class="tut-step-card active-tut" data-step="0">
+            <span class="tut-key">AUTO-RUN + A / D</span>
+            <h4>RUN &amp; PACE</h4>
+            <p>Your engineer moves forward automatically. Hold <strong>D / &rarr;</strong> to sprint or <strong>A / &larr;</strong> to slow down and backtrack.</p>
+          </div>
+          <div class="tut-step-card" data-step="1">
+            <span class="tut-key">SPACE</span>
+            <h4>JUMP HAZARDS</h4>
+            <p>Press <strong>SPACE</strong> to leap over floor spark coils and reach elevated catwalks.</p>
+          </div>
+          <div class="tut-step-card" data-step="2">
+            <span class="tut-key">S / &darr;</span>
+            <h4>SLIDE UNDER ARCS</h4>
+            <p>Hold <strong>S</strong> or <strong>Down Arrow</strong> to slide swiftly underneath high-voltage barriers.</p>
+          </div>
+          <div class="tut-step-card" data-step="3">
+            <span class="tut-key">E</span>
+            <h4>ACTIVATE SWITCHES</h4>
+            <p>Walk near any <strong>Electrical Switch</strong> or the <strong>Control Panel</strong> and press <strong>E</strong> when prompted.</p>
+          </div>
+        </div>
+
+        <div class="tut-footer">
+          <button id="btn-tut-test-jump" class="metal-btn small-btn" type="button">CYCLE TIPS</button>
+          <button id="btn-tut-start" class="metal-btn primary-btn" type="button">START POWER STATION</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="ui-screen" aria-label="Settings">
+      <div class="panel-frame medium-panel">
+        <header class="panel-header">
+          <div>
+            <span class="panel-tag">SYSTEM CONFIGURATION</span>
+            <h2>SETTINGS</h2>
+          </div>
+          <button id="btn-settings-close" class="metal-btn small-btn" type="button">MAIN MENU</button>
+        </header>
+
+        <div class="settings-grid">
+          <div class="settings-col">
+            <div class="setting-row">
+              <label for="opt-sound">MASTER SOUND</label>
+              <button id="opt-sound" class="toggle-btn" type="button" data-on="true">ON</button>
+            </div>
+            <div class="setting-row">
+              <label for="opt-music">BACKGROUND MUSIC</label>
+              <button id="opt-music" class="toggle-btn" type="button" data-on="true">ON</button>
+            </div>
+            <div class="setting-row">
+              <label for="opt-sfx">SOUND EFFECTS</label>
+              <button id="opt-sfx" class="toggle-btn" type="button" data-on="true">ON</button>
+            </div>
+            <div class="setting-row slider-row">
+              <label for="opt-music-vol">MUSIC VOLUME <span id="val-music-vol">70%</span></label>
+              <input id="opt-music-vol" type="range" min="0" max="100" value="70" />
+            </div>
+            <div class="setting-row slider-row">
+              <label for="opt-sfx-vol">EFFECTS VOLUME <span id="val-sfx-vol">85%</span></label>
+              <input id="opt-sfx-vol" type="range" min="0" max="100" value="85" />
+            </div>
+          </div>
+
+          <div class="settings-col">
+            <div class="setting-row">
+              <label for="opt-quality">GRAPHICS QUALITY</label>
+              <select id="opt-quality" class="metal-select">
+                <option value="high">HIGH (FULL LIGHTING &amp; PARTICLES)</option>
+                <option value="medium">MEDIUM (BALANCED)</option>
+                <option value="low">LOW (PERFORMANCE)</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label>DISPLAY MODE</label>
+              <button id="btn-fullscreen" class="metal-btn small-btn" type="button">TOGGLE FULLSCREEN</button>
+            </div>
+
+            <div class="controls-summary">
+              <h4>CONTROL REFERENCE</h4>
+              <ul>
+                <li><strong>A / &larr;</strong> — Move Left / Slow Down</li>
+                <li><strong>D / &rarr;</strong> — Move Right / Sprint</li>
+                <li><strong>SPACE</strong> — Jump</li>
+                <li><strong>S / &darr;</strong> — Slide Under Barriers</li>
+                <li><strong>E</strong> — Activate Switch / Control Panel</li>
+                <li><strong>ESC</strong> — Pause Game</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. HELP / HOW TO PLAY SCREEN ==================== -->
+    <section id="screen-help" class="ui-screen" aria-label="Help and How to Play">
+      <div class="panel-frame wide-panel help-panel">
+        <header class="panel-header">
+          <div>
+            <span class="panel-tag">OPERATOR FIELD MANUAL</span>
+            <h2>HOW TO PLAY</h2>
+          </div>
+          <button id="btn-help-main-menu" class="metal-btn small-btn" type="button">MAIN MENU</button>
+        </header>
+
+        <div class="help-grid">
+          <article class="help-card">
+            <svg viewBox="0 0 220 90" class="help-diagram">
+              <rect x="8" y="16" width="38" height="30" rx="5" fill="#2c302e" stroke="#985b36" stroke-width="2"/>
+              <text x="27" y="36" fill="#f4f0e8" font-size="12" text-anchor="middle">A / D</text>
+              <rect x="52" y="16" width="56" height="30" rx="5" fill="#542d32" stroke="#ff8c32" stroke-width="2"/>
+              <text x="80" y="36" fill="#f5c451" font-size="12" text-anchor="middle">SPACE</text>
+              <rect x="114" y="16" width="44" height="30" rx="5" fill="#2c302e" stroke="#985b36" stroke-width="2"/>
+              <text x="136" y="36" fill="#f4f0e8" font-size="12" text-anchor="middle">S / &darr;</text>
+              <rect x="164" y="16" width="46" height="30" rx="5" fill="#2c302e" stroke="#a56bdb" stroke-width="2"/>
+              <text x="187" y="36" fill="#f4f0e8" font-size="13" text-anchor="middle">E</text>
+              <text x="110" y="72" fill="#b8b5ac" font-size="11" text-anchor="middle">Move / Jump / Slide / Activate Switch</text>
+            </svg>
+            <h4>1. SIMPLE CONTROLS</h4>
+            <p>Your engineer moves forward automatically. Use <strong>A/D</strong> (or Left/Right Arrows) to adjust speed or backtrack, <strong>SPACE</strong> to jump, <strong>S/Down</strong> to slide under barriers, and <strong>E</strong> to activate switches.</p>
+          </article>
+
+          <article class="help-card">
+            <svg viewBox="0 0 220 90" class="help-diagram">
+              <rect x="35" y="18" width="24" height="50" rx="6" fill="#2b2e2c" stroke="#f5c451" stroke-width="2.5"/>
+              <rect x="41" y="26" width="12" height="34" rx="3" fill="#ff8c32"/>
+              <text x="47" y="80" fill="#f5c451" font-size="10" text-anchor="middle">ENERGY CELL</text>
+              <rect x="142" y="20" width="32" height="44" rx="4" fill="#262927" stroke="#985b36" stroke-width="2.5"/>
+              <line x1="158" y1="36" x2="178" y2="18" stroke="#3cd070" stroke-width="5" stroke-linecap="round"/>
+              <text x="158" y="80" fill="#3cd070" font-size="10" text-anchor="middle">SWITCH [E]</text>
+            </svg>
+            <h4>2. ENERGY CELLS &amp; SWITCHES</h4>
+            <p>Walk through glowing <strong>Energy Cells</strong> to collect them (+1 counter &amp; score). Approach any <strong>Electrical Switch</strong> until <strong>PRESS E TO ACTIVATE</strong> appears, then press <strong>E</strong> to send electricity through the cables.</p>
+          </article>
+
+          <article class="help-card">
+            <svg viewBox="0 0 220 90" class="help-diagram">
+              <rect x="20" y="64" width="60" height="12" rx="3" fill="#542d32" stroke="#ff8c32" stroke-width="2"/>
+              <text x="50" y="52" fill="#f5c451" font-size="10" text-anchor="middle">JUMP [SPACE]</text>
+              <rect x="122" y="18" width="76" height="14" rx="3" fill="#542d32" stroke="#a56bdb" stroke-width="2"/>
+              <text x="160" y="54" fill="#e2c6ff" font-size="10" text-anchor="middle">SLIDE [S / &darr;]</text>
+            </svg>
+            <h4>3. ELECTRICAL OBSTACLES</h4>
+            <p>Jump over sparking <strong>Floor Coils</strong> with <strong>SPACE</strong>, and hold <strong>S / Down Arrow</strong> to slide cleanly underneath suspended <strong>High-Voltage Arc Barriers</strong>.</p>
+          </article>
+
+          <article class="help-card">
+            <svg viewBox="0 0 220 90" class="help-diagram">
+              <circle cx="52" cy="42" r="15" fill="#171419" stroke="#a56bdb" stroke-width="2.5" stroke-dasharray="4 2"/>
+              <circle cx="47" cy="40" r="2.5" fill="#ff5232"/><circle cx="57" cy="40" r="2.5" fill="#ff5232"/>
+              <path d="M74 42 H130" stroke="#a56bdb" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <rect x="140" y="20" width="44" height="46" rx="5" fill="#262927" stroke="#3cd070" stroke-width="2.5"/>
+              <text x="162" y="47" fill="#3cd070" font-size="10" text-anchor="middle">PANEL</text>
+              <text x="110" y="80" fill="#b8b5ac" font-size="10" text-anchor="middle">Outrun 3-Sec Shadow &amp; Reach Control Panel</text>
+            </svg>
+            <h4>4. SHADOW &amp; CONTROL PANEL</h4>
+            <p>In <strong>Level 1</strong>, collect 5 cells, activate 3 switches, and reach the Main Control Panel. In <strong>Level 2</strong>, collect 8 cells, activate 5 switches, and outrun the <strong>3-Second Trailing Shadow</strong> before time runs out!</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. IN-GAME HUD ==================== -->
+    <div id="hud" class="hidden" aria-label="Game HUD">
+      <div class="hud-top">
+        <div class="hud-box hud-left">
+          <div class="hud-level-row">
+            <span id="hud-level-name" class="hud-tag">LVL 1 // POWER STATION</span>
+            <span id="hud-char-badge" class="hud-char-chip">ALEX</span>
+          </div>
+          <div class="hud-counters-row">
+            <div class="hud-counter-pill">
+              <span class="counter-dot cell-dot"></span>
+              <span>CELLS: <strong id="hud-cells-val">0 / 5</strong></span>
+            </div>
+            <div class="hud-counter-pill">
+              <span class="counter-dot switch-dot"></span>
+              <span>SWITCHES: <strong id="hud-switches-val">0 / 3</strong></span>
+            </div>
+          </div>
+          <div class="hud-bar-group">
+            <div class="hud-label-row">
+              <span>MISSION PROGRESS</span>
+              <span id="hud-progress-val">0%</span>
+            </div>
+            <div class="hud-bar"><div id="hud-progress-fill" class="hud-fill progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="hud-box hud-center">
+          <div class="hud-bar-group full-w">
+            <div class="hud-label-row">
+              <span>SUIT SHIELD / ENERGY</span>
+              <span id="hud-energy-val">100%</span>
+            </div>
+            <div class="hud-bar"><div id="hud-energy-fill" class="hud-fill energy-fill"></div></div>
+          </div>
+          <div id="hud-shadow-warning" class="shadow-warning hidden">
+            <span>SHADOW DISTANCE:</span>
+            <strong id="hud-shadow-dist">SAFE</strong>
+          </div>
+        </div>
+
+        <div class="hud-box hud-right">
+          <div class="hud-metrics">
+            <div>
+              <span class="metric-label">SCORE</span>
+              <strong id="hud-score" class="metric-val">0</strong>
+            </div>
+            <div id="hud-timer-box">
+              <span class="metric-label">TIME</span>
+              <strong id="hud-timer" class="metric-val">02:00</strong>
+            </div>
+          </div>
+          <button id="btn-hud-pause" class="metal-btn tiny-btn" type="button" title="Pause (ESC)">II</button>
+        </div>
+      </div>
+
+      <!-- Contextual Instruction Banner -->
+      <div id="hud-prompt-banner" class="hud-prompt-banner hidden"></div>
+
+      <!-- Responsive Touch Controls (Large visible buttons for mobile/touch) -->
+      <div id="touch-controls" class="touch-controls">
+        <div class="touch-left">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">&#9664; LEFT</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">RIGHT &#9654;</button>
+        </div>
+        <div class="touch-right">
+          <button id="touch-slide" class="touch-btn" type="button">SLIDE</button>
+          <button id="touch-jump" class="touch-btn accent-orange" type="button">JUMP</button>
+          <button id="touch-activate" class="touch-btn accent-violet" type="button">ACTIVATE [E]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 7. PAUSE OVERLAY ==================== -->
+    <section id="screen-pause" class="ui-screen modal-overlay" aria-label="Pause Menu">
+      <div class="panel-frame compact-panel">
+        <span class="panel-tag">SUBSTATION ON STANDBY</span>
+        <h2>GAME PAUSED</h2>
+        <div class="modal-stack">
+          <button id="btn-pause-resume" class="metal-btn primary-btn" type="button">RESUME</button>
+          <button id="btn-pause-restart" class="metal-btn" type="button">RESTART LEVEL</button>
+          <button id="btn-pause-settings" class="metal-btn" type="button">SETTINGS</button>
+          <button id="btn-pause-menu" class="metal-btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. VICTORY SCREEN ==================== -->
+    <section id="screen-victory" class="ui-screen modal-overlay" aria-label="Victory Screen">
+      <div class="panel-frame compact-panel victory-panel">
+        <span class="panel-tag">SUBSTATION TRANSMISSION COMPLETE</span>
+        <h2 class="victory-title">POWER RESTORED!</h2>
+        <div id="victory-stars" class="stars-row" aria-label="Stars Earned"></div>
+        <div class="results-grid">
+          <div><span>FINAL SCORE</span><strong id="vic-score">0</strong></div>
+          <div><span>ENERGY CELLS</span><strong id="vic-cells">5 / 5</strong></div>
+          <div><span>SWITCHES</span><strong id="vic-switches">3 / 3</strong></div>
+        </div>
+        <div id="vic-unlock-banner" class="unlock-banner hidden"></div>
+        <div class="modal-actions-row">
+          <button id="btn-vic-next" class="metal-btn primary-btn" type="button">NEXT LEVEL</button>
+          <button id="btn-vic-replay" class="metal-btn" type="button">REPLAY</button>
+          <button id="btn-vic-menu" class="metal-btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. GAME OVER SCREEN ==================== -->
+    <section id="screen-gameover" class="ui-screen modal-overlay" aria-label="Game Over Screen">
+      <div class="panel-frame compact-panel failure-panel">
+        <span class="panel-tag">CRITICAL RELAY COLLAPSE</span>
+        <h2 class="failure-title">SYSTEM FAILURE!</h2>
+        <p id="go-reason" class="failure-reason">Shield energy depleted by substation hazards.</p>
+        <div class="results-grid single-col">
+          <div><span>FINAL SCORE</span><strong id="go-score">0</strong></div>
+        </div>
+        <div class="modal-actions-row">
+          <button id="btn-go-retry" class="metal-btn primary-btn" type="button">RETRY</button>
+          <button id="btn-go-menu" class="metal-btn" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/commutator.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

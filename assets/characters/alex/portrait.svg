@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 900">
+  <defs>
+    <linearGradient id="skinA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eab694"/><stop offset="60%" stop-color="#cf926e"/><stop offset="100%" stop-color="#9e6446"/>
+    </linearGradient>
+    <linearGradient id="hairA" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#4e382b"/><stop offset="55%" stop-color="#2c1e16"/><stop offset="100%" stop-color="#17100c"/>
+    </linearGradient>
+    <linearGradient id="jacketA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3f3c"/><stop offset="55%" stop-color="#242826"/><stop offset="100%" stop-color="#151817"/>
+    </linearGradient>
+    <linearGradient id="copperTrim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffaa55"/><stop offset="45%" stop-color="#ff8c32"/><stop offset="100%" stop-color="#985b36"/>
+    </linearGradient>
+    <linearGradient id="pantsA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#333734"/><stop offset="55%" stop-color="#232624"/><stop offset="100%" stop-color="#171918"/>
+    </linearGradient>
+    <linearGradient id="bootA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4a382b"/><stop offset="60%" stop-color="#292019"/><stop offset="100%" stop-color="#14110f"/>
+    </linearGradient>
+    <linearGradient id="metalA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d2cfc6"/><stop offset="50%" stop-color="#8b8880"/><stop offset="100%" stop-color="#4c4a46"/>
+    </linearGradient>
+    <filter id="softShadowA" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+  <g filter="url(#softShadowA)">
+    <!-- Utility Backpack visible behind shoulders -->
+    <rect x="122" y="182" width="176" height="175" rx="20" fill="#1e2120" stroke="#564033" stroke-width="3"/>
+    <rect x="132" y="196" width="38" height="92" rx="8" fill="#2c302e" stroke="#985b36" stroke-width="2"/>
+    <circle cx="272" cy="212" r="10" fill="#ff8c32" opacity="0.85"/>
+    <path d="M114 235 Q98 280 120 325" fill="none" stroke="#985b36" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Legs / Cargo Trousers -->
+    <path d="M148 450 L132 695 L186 700 L206 508 L228 508 L244 698 L296 692 L274 450 Z" fill="url(#pantsA)" stroke="#121413" stroke-width="2.5"/>
+    <!-- Trousers seam & knee pads -->
+    <path d="M144 575 L194 578 L190 618 L140 615 Z" fill="#2e322f" stroke="#5b4334" stroke-width="2"/>
+    <path d="M236 575 L286 572 L290 612 L240 615 Z" fill="#2e322f" stroke="#5b4334" stroke-width="2"/>
+    <path d="M150 510 Q175 524 198 508 M232 508 Q255 524 276 510" fill="none" stroke="#131514" stroke-width="2.5"/>
+    <!-- Thigh utility strap -->
+    <rect x="234" y="512" width="54" height="16" rx="3" fill="#985b36" stroke="#181818" stroke-width="1.5"/>
+
+    <!-- Rugged Boots -->
+    <path d="M130 690 L188 694 L190 832 L120 842 Q108 842 108 826 L124 785 Z" fill="url(#bootA)" stroke="#12100e" stroke-width="2.5"/>
+    <path d="M108 830 L192 830 L192 848 L106 848 Z" fill="#181615"/>
+    <path d="M242 690 L298 686 L316 822 Q326 838 308 844 L238 842 Z" fill="url(#bootA)" stroke="#12100e" stroke-width="2.5"/>
+    <path d="M236 832 L322 830 L324 848 L236 848 Z" fill="#181615"/>
+    <!-- Boot copper eyelets & straps -->
+    <rect x="132" y="726" width="54" height="10" rx="2" fill="#985b36"/>
+    <rect x="245" y="724" width="54" height="10" rx="2" fill="#985b36"/>
+
+    <!-- Back Arm (Right side of screen) -->
+    <path d="M266 205 L312 315 L302 422 L272 418 L272 325 L248 242 Z" fill="url(#jacketA)" stroke="#121413" stroke-width="2.5"/>
+    <!-- Copper elbow cuff & insulated glove -->
+    <rect x="272" y="388" width="32" height="14" rx="4" fill="url(#copperTrim)"/>
+    <path d="M270 404 L305 406 L312 456 Q308 476 292 478 L274 470 L266 440 Z" fill="#4b3426" stroke="#18120e" stroke-width="2"/>
+
+    <!-- Torso / Charcoal Utility Jacket -->
+    <path d="M142 192 Q210 176 278 194 L292 318 L276 458 L144 458 L128 318 Z" fill="url(#jacketA)" stroke="#121413" stroke-width="2.5"/>
+    <!-- Copper-orange safety yoke & chest harness -->
+    <path d="M142 192 Q210 176 278 194 L283 248 L244 264 L210 250 L176 264 L137 248 Z" fill="url(#copperTrim)" opacity="0.92" stroke="#542d32" stroke-width="2"/>
+    <!-- Collar & inner shirt -->
+    <path d="M174 178 L210 222 L246 178 L234 162 L186 162 Z" fill="#2a2d2b" stroke="#151716" stroke-width="2"/>
+    <path d="M190 182 L210 218 L230 182 Z" fill="#171918"/>
+    <!-- Center zipper & fabric fold shadows -->
+    <line x1="210" y1="218" x2="210" y2="452" stroke="#b8b5ac" stroke-width="3" stroke-dasharray="6 3"/>
+    <path d="M164 295 Q182 320 172 375 M256 295 Q238 320 248 375" fill="none" stroke="#141716" stroke-width="3"/>
+    <!-- Harness straps & chest gauge -->
+    <rect x="164" y="190" width="18" height="240" rx="4" fill="#2b2622" stroke="#985b36" stroke-width="1.5"/>
+    <rect x="238" y="190" width="18" height="240" rx="4" fill="#2b2622" stroke="#985b36" stroke-width="1.5"/>
+    <rect x="158" y="256" width="30" height="22" rx="4" fill="url(#metalA)" stroke="#202321" stroke-width="1.5"/>
+    <circle cx="173" cy="267" r="5" fill="#f5c451"/>
+    <!-- Utility Belt & Voltage Tester -->
+    <rect x="140" y="424" width="140" height="26" rx="5" fill="#241c17" stroke="#985b36" stroke-width="2"/>
+    <rect x="194" y="421" width="32" height="32" rx="4" fill="url(#metalA)" stroke="#181818" stroke-width="2"/>
+    <rect x="150" y="422" width="28" height="38" rx="4" fill="#3a2c22" stroke="#ff8c32" stroke-width="1.5"/>
+
+    <!-- Front Arm (Left side of screen) -->
+    <path d="M148 205 L100 322 L114 432 L146 426 L142 328 L168 242 Z" fill="url(#jacketA)" stroke="#121413" stroke-width="2.5"/>
+    <path d="M132 195 Q116 205 118 245 L154 242 L156 196 Z" fill="url(#copperTrim)" stroke="#542d32" stroke-width="2"/>
+    <rect x="110" y="396" width="36" height="14" rx="4" fill="url(#copperTrim)"/>
+    <!-- Heavy Insulated Glove -->
+    <path d="M110 412 L148 410 L152 465 Q142 486 122 484 L106 468 Z" fill="#523726" stroke="#18120e" stroke-width="2"/>
+    <rect x="116" y="432" width="24" height="10" rx="2" fill="url(#metalA)"/>
+
+    <!-- Neck & Head -->
+    <path d="M190 144 L230 144 L234 188 Q210 202 186 188 Z" fill="url(#skinA)"/>
+    <path d="M192 150 Q210 172 228 150" fill="#8e563a" opacity="0.45"/>
+    <!-- Jawline & Face -->
+    <path d="M174 82 Q174 44 212 44 Q248 44 250 86 L248 124 Q244 152 214 160 Q180 154 174 122 Z" fill="url(#skinA)" stroke="#7c4b32" stroke-width="1.5"/>
+    <!-- Ear -->
+    <ellipse cx="173" cy="108" rx="7" ry="13" fill="#cf926e" stroke="#8e563a" stroke-width="1.5"/>
+    <!-- Facial features: Focused eyes, brows, nose, determined mouth -->
+    <path d="M188 92 Q200 86 210 92 M224 91 Q236 86 244 91" fill="none" stroke="#2c1e16" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="200" cy="101" rx="6.5" ry="4" fill="#f4f0e8"/>
+    <circle cx="201" cy="101" r="2.8" fill="#2c221b"/>
+    <circle cx="202" cy="100" r="1" fill="#ffffff"/>
+    <ellipse cx="233" cy="101" rx="6" ry="4" fill="#f4f0e8"/>
+    <circle cx="234" cy="101" r="2.8" fill="#2c221b"/>
+    <circle cx="235" cy="100" r="1" fill="#ffffff"/>
+    <path d="M216 98 L220 120 L212 124" fill="none" stroke="#9e6446" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M202 137 Q216 141 229 135" fill="none" stroke="#7d4732" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Natural tousled dark brown hair -->
+    <path d="M168 96 Q164 52 192 38 Q224 28 248 48 Q258 64 252 88 Q242 66 224 64 Q202 64 186 78 Q176 86 174 102 Z" fill="url(#hairA)" stroke="#120c09" stroke-width="1.5"/>
+    <path d="M186 52 Q214 40 238 56" fill="none" stroke="#6b4d3b" stroke-width="2.5" opacity="0.6"/>
+  </g>
+</svg>

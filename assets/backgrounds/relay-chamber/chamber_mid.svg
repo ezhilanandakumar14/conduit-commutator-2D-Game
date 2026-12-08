@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <g opacity="0.72">
+    <!-- Industrial structural trusses & copper pipes -->
+    <rect x="0" y="0" width="1280" height="44" fill="#171918"/>
+    <g stroke="#985b36" stroke-width="6" fill="none">
+      <path d="M0 78 H1280 M0 104 H1280"/>
+    </g>
+    <g fill="#2b2e2c" stroke="#542d32" stroke-width="2">
+      <rect x="70" y="44" width="32" height="520"/>
+      <rect x="1178" y="44" width="32" height="520"/>
+      <rect x="355" y="44" width="22" height="520" opacity="0.5"/>
+      <rect x="903" y="44" width="22" height="520" opacity="0.5"/>
+    </g>
+    <!-- Overhead Amber Industrial Lamps -->
+    <polygon points="280,44 340,44 360,72 260,72" fill="#985b36"/>
+    <ellipse cx="310" cy="74" rx="34" ry="8" fill="#f5c451"/>
+    <polygon points="940,44 1000,44 1020,72 920,72" fill="#985b36"/>
+    <ellipse cx="970" cy="74" rx="34" ry="8" fill="#f5c451"/>
+  </g>
+</svg>
