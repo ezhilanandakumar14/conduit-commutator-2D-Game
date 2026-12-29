@@ -56,9 +56,10 @@ export class SubstationEnvironment {
 
   render(ctx, elapsedTime, commutators = []) {
     const cm1 = commutators[0]?.isConnected ?? false;
-    const cm2 = commutators[1]?.isConnected ?? false;
-    const cm3 = commutators[2]?.isConnected ?? false;
-    const allConnected = commutators.length > 0 && cm1 && cm2 && cm3;
+    const cm2 = commutators[1]?.isConnected ?? cm1;
+    const cm3 = commutators[2]?.isConnected ?? cm1;
+    const allConnected =
+      commutators.length > 0 && commutators.every((c) => c.isConnected);
 
     this.renderFloor(ctx);
     this.renderPlatforms(ctx);

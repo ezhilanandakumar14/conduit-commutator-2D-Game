@@ -28,29 +28,13 @@ export class Game {
     this.player = new Player(canvas.width / 2, canvas.height / 2 + 110);
     this.hud = new Hud();
 
-    // Interactive rotating commutators with flippable brush contacts
+    // Level 1 (Tutorial): Single commutator with basic alignment challenge
     this.commutators = [
       new Commutator({
-        x: 244,
+        x: 480,
         y: 125,
         label: "CM-1",
-        speed: 1.8,
-        alignment: "vertical",
-        requiredAlignment: "horizontal",
-      }),
-      new Commutator({
-        x: 716,
-        y: 125,
-        label: "CM-2",
-        speed: 1.8,
-        alignment: "horizontal",
-        requiredAlignment: "horizontal",
-      }),
-      new Commutator({
-        x: 480,
-        y: 421,
-        label: "CM-3",
-        speed: 2.2,
+        speed: 1.5,
         alignment: "vertical",
         requiredAlignment: "horizontal",
       }),
@@ -105,9 +89,34 @@ export class Game {
       c.render(ctx);
     }
     this.player.render(ctx);
+    this.renderTutorialPrompt(ctx, canvas);
     this.hud.render(ctx, canvas.width, {
       player: this.player,
       commutators: this.commutators,
     });
+  }
+
+  renderTutorialPrompt(ctx, canvas) {
+    const allAligned = this.commutators.every(
+      (c) => c.alignment === c.requiredAlignment
+    );
+
+    const text = allAligned
+      ? "CIRCUIT COMPLETE! Direct Current is flowing through CM-1."
+      : "TUTORIAL: Move to CM-1 (WASD / Click) and press [E] or Click it to align the brushes.";
+
+    ctx.save();
+    ctx.fillStyle = "rgba(11, 15, 23, 0.85)";
+    ctx.fillRect(140, canvas.height - 48, canvas.width - 280, 32);
+    ctx.strokeStyle = allAligned ? "#22c55e" : "#38bdf8";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(140, canvas.height - 48, canvas.width - 280, 32);
+
+    ctx.fillStyle = allAligned ? "#22c55e" : "#e6edf3";
+    ctx.font = "600 12px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, canvas.width / 2, canvas.height - 32);
+    ctx.restore();
   }
 }
