@@ -291,7 +291,12 @@ class Game {
   }
 
   renderEndOverlay(ctx, canvas) {
-    if (this.state === GAME_STATES.PLAYING) return;
+    if (
+      this.state === GAME_STATES.PLAYING ||
+      this.state === GAME_STATES.PAUSED
+    ) {
+      return;
+    }
 
     const fade = Math.min(1, this.endScreenTimer * 3);
     ctx.save();

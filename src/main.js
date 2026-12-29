@@ -10,6 +10,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const homeScreen = document.getElementById("home-screen");
   const aboutScreen = document.getElementById("about-screen");
   const settingsScreen = document.getElementById("settings-screen");
+  const pauseScreen = document.getElementById("pause-screen");
   const ingameControls = document.getElementById("ingame-controls");
 
   const btnStart = document.getElementById("btn-start");
@@ -20,11 +21,15 @@ window.addEventListener("DOMContentLoaded", () => {
   const btnSoundToggle = document.getElementById("btn-sound-toggle");
   const btnPause = document.getElementById("btn-pause");
   const btnRestart = document.getElementById("btn-restart");
+  const btnPauseResume = document.getElementById("btn-pause-resume");
+  const btnPauseSettings = document.getElementById("btn-pause-settings");
+  const btnPauseExit = document.getElementById("btn-pause-exit");
 
   btnStart.addEventListener("click", () => {
     homeScreen.classList.add("hidden");
     ingameControls.classList.remove("hidden");
     game.sound.unlock();
+    game.loadLevel(1);
     game.start();
   });
 
@@ -45,7 +50,11 @@ window.addEventListener("DOMContentLoaded", () => {
 
   btnSettingsBack.addEventListener("click", () => {
     settingsScreen.classList.add("hidden");
-    homeScreen.classList.remove("hidden");
+    if (game.state === GAME_STATES.PAUSED) {
+      pauseScreen.classList.remove("hidden");
+    } else {
+      homeScreen.classList.remove("hidden");
+    }
   });
 
   btnSoundToggle.addEventListener("click", () => {
@@ -59,16 +68,37 @@ window.addEventListener("DOMContentLoaded", () => {
   btnPause.addEventListener("click", () => {
     if (game.state === GAME_STATES.PLAYING) {
       game.state = GAME_STATES.PAUSED;
-      btnPause.textContent = "RESUME";
+      pauseScreen.classList.remove("hidden");
     } else if (game.state === GAME_STATES.PAUSED) {
+      pauseScreen.classList.add("hidden");
+      settingsScreen.classList.add("hidden");
       game.state = GAME_STATES.PLAYING;
-      btnPause.textContent = "PAUSE";
     }
   });
 
+  btnPauseResume.addEventListener("click", () => {
+    pauseScreen.classList.add("hidden");
+    game.state = GAME_STATES.PLAYING;
+  });
+
+  btnPauseSettings.addEventListener("click", () => {
+    pauseScreen.classList.add("hidden");
+    settingsScreen.classList.remove("hidden");
+  });
+
+  btnPauseExit.addEventListener("click", () => {
+    pauseScreen.classList.add("hidden");
+    ingameControls.classList.add("hidden");
+    game.stop();
+    game.loadLevel(1);
+    game.render();
+    homeScreen.classList.remove("hidden");
+  });
+
   btnRestart.addEventListener("click", () => {
+    pauseScreen.classList.add("hidden");
+    settingsScreen.classList.add("hidden");
     game.sound.unlock();
     game.loadLevel(game.level);
-    btnPause.textContent = "PAUSE";
   });
 });
