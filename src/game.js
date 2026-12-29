@@ -4,6 +4,8 @@ import { SubstationEnvironment } from "./environment.js";
 import { Commutator } from "./commutator.js";
 import { Hud } from "./hud.js";
 import { ShadowEnemy } from "./shadowEnemy.js";
+import { SoundManager } from "./sound.js";
+import { ParticleSystem } from "./particles.js";
 
 export const GAME_STATES = {
   MENU: "MENU",
@@ -33,6 +35,8 @@ export class Game {
     this.shadowEnemy = new ShadowEnemy(this.player.x, this.player.y, 3.0);
     this.shadowHitTimer = 0;
     this.hud = new Hud();
+    this.sound = new SoundManager();
+    this.particles = new ParticleSystem();
 
     this.level = 1;
     this.levelCompleteTimer = 0;
@@ -159,6 +163,14 @@ export class Game {
       return;
     }
 
+    // Instant restart at any time with [R]
+    if (this.input.wasKeyJustPressed("KeyR") && this.state === GAME_STATES.PLAYING) {
+      this.sound.unlock();
+      this.loadLevel(this.level);
+      this.input.endFrame();
+      return;
+    }
+
     this.player.update(
       dt,
       this.input,
@@ -167,9 +179,16 @@ export class Game {
     );
 
     for (const c of this.commutators) {
+      const prevAlignment = c.alignment;
       c.update(dt, this.player, this.input);
+      if (c.alignment !== prevAlignment) {
+        const aligned = c.alignment === c.requiredAlignment;
+        this.sound.playFlip(aligned);
+        this.particles.emitBurst(c.x, c.y, aligned ? "#38bdf8" : "#f59e0b", 16);
+      }
     }
 
+    this.particles.update(dt);
     this.updateSurge(dt);
 
     // Lose condition 1: Active voltage surge hits player near a commutator
@@ -203,12 +222,14 @@ export class Game {
       if (this.levelCompleteTimer >= 1.5) {
         this.state = GAME_STATES.LEVEL_COMPLETE;
         this.endScreenTimer = 0;
+        this.sound.playLevelComplete();
       }
     } else if (allAligned && this.level === 2) {
       this.levelCompleteTimer += dt;
       if (this.levelCompleteTimer >= 3.0) {
         this.state = GAME_STATES.VICTORY;
         this.endScreenTimer = 0;
+        this.sound.playLevelComplete();
       }
     } else {
       this.levelCompleteTimer = 0;
@@ -221,6 +242,8 @@ export class Game {
     this.state = GAME_STATES.GAME_OVER;
     this.endReason = reason;
     this.endScreenTimer = 0;
+    this.sound.playGameOver();
+    this.particles.emitBurst(this.player.x, this.player.y, "#ef4444", 22);
   }
 
   updateSurge(dt) {
@@ -229,9 +252,11 @@ export class Game {
       if (this.surge.phase === "CALM") {
         this.surge.phase = "WARNING";
         this.surge.timer = this.surge.warningDuration;
+        this.sound.playSurgeWarning();
       } else if (this.surge.phase === "WARNING") {
         this.surge.phase = "ACTIVE";
         this.surge.timer = this.surge.activeDuration;
+        this.sound.playSurgeActive();
       } else {
         this.surge.phase = "CALM";
         this.surge.timer = this.surge.calmDuration;
@@ -248,6 +273,7 @@ export class Game {
       c.render(ctx);
     }
     this.renderSurgeEffects(ctx, canvas);
+    this.particles.render(ctx);
     this.shadowEnemy.render(ctx);
     this.player.render(ctx);
     if (this.shadowHitTimer > 0) {
