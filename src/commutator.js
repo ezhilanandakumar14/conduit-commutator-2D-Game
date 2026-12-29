@@ -1,32 +1,44 @@
 /**
  * A rotating electrical commutator with segmented copper rotor,
- * spring-loaded brush contacts, and player interaction.
+ * flippable brush contact alignment, and electrical connection state.
  */
 export class Commutator {
-  constructor({ x, y, radius = 26, segments = 8, speed = 1.6, active = true, label = "CM" }) {
+  constructor({
+    x,
+    y,
+    radius = 26,
+    segments = 8,
+    speed = 1.6,
+    alignment = "horizontal",
+    requiredAlignment = "horizontal",
+    label = "CM",
+  }) {
     this.x = x;
     this.y = y;
     this.radius = radius;
     this.segments = segments;
-    this.baseSpeed = speed;
-    this.direction = 1; // 1 = CW, -1 = CCW
-    this.active = active;
+    this.speed = speed;
     this.label = label;
+
+    // Brush alignment: "horizontal" (0 rad) or "vertical" (PI/2 rad)
+    this.alignment = alignment;
+    this.requiredAlignment = requiredAlignment;
+    this.brushBaseAngle = alignment === "horizontal" ? 0 : Math.PI / 2;
 
     this.angle = 0;
     this.interactRadius = radius + 34;
     this.isPlayerNear = false;
     this.sparkTimer = 0;
+  }
 
-    // Brush contact angles (left & right)
-    this.brushAngles = [0, Math.PI];
+  get isConnected() {
+    return this.alignment === this.requiredAlignment;
   }
 
   update(dt, player, input) {
     const dist = Math.hypot(player.x - this.x, player.y - this.y);
     this.isPlayerNear = dist <= this.interactRadius;
 
-    // Check interaction: E / Space when near, or clicking directly on the commutator
     const clickedSelf =
       input.pointer.justClicked &&
       Math.hypot(input.pointer.x - this.x, input.pointer.y - this.y) <= this.radius + 10;
@@ -35,28 +47,29 @@ export class Commutator {
       (this.isPlayerNear && (input.wasKeyJustPressed("KeyE") || input.wasKeyJustPressed("Space"))) ||
       (this.isPlayerNear && clickedSelf)
     ) {
-      this.toggle();
+      this.flip();
     }
 
-    if (this.active) {
-      this.angle += this.baseSpeed * this.direction * dt;
-    }
+    // Rotate commutator rotor
+    this.angle += this.speed * (this.isConnected ? 1 : 0.4) * dt;
+
+    // Smoothly animate brush assembly toward target alignment angle
+    const targetBrushAngle = this.alignment === "horizontal" ? 0 : Math.PI / 2;
+    this.brushBaseAngle += (targetBrushAngle - this.brushBaseAngle) * Math.min(1, dt * 14);
 
     if (this.sparkTimer > 0) {
       this.sparkTimer = Math.max(0, this.sparkTimer - dt);
     }
   }
 
-  toggle() {
-    if (!this.active) {
-      this.active = true;
-    } else {
-      this.direction *= -1;
-    }
+  flip() {
+    this.alignment = this.alignment === "horizontal" ? "vertical" : "horizontal";
     this.sparkTimer = 0.25;
   }
 
   render(ctx) {
+    const connected = this.isConnected;
+
     ctx.save();
     ctx.translate(this.x, this.y);
 
@@ -68,7 +81,11 @@ export class Commutator {
 
     // Base housing ring
     ctx.fillStyle = "#111827";
-    ctx.strokeStyle = this.isPlayerNear ? "#38bdf8" : "#334155";
+    ctx.strokeStyle = this.isPlayerNear
+      ? "#38bdf8"
+      : connected
+      ? "#22c55e"
+      : "#f59e0b";
     ctx.lineWidth = this.isPlayerNear ? 2.5 : 2;
     ctx.beginPath();
     ctx.arc(0, 0, this.radius + 6, 0, Math.PI * 2);
@@ -90,11 +107,12 @@ export class Commutator {
       ctx.arc(0, 0, this.radius * 0.48, end, start, true);
       ctx.closePath();
 
-      // Alternate copper/energized segment shading
-      ctx.fillStyle = this.active
+      ctx.fillStyle = connected
         ? i % 2 === 0
           ? "#d97706"
           : "#f59e0b"
+        : i % 2 === 0
+        ? "#334155"
         : "#475569";
       ctx.fill();
 
@@ -112,39 +130,38 @@ export class Commutator {
     ctx.fill();
     ctx.stroke();
 
-    // Direction indicator notch on shaft
-    ctx.fillStyle = this.active ? (this.direction > 0 ? "#38bdf8" : "#e879f9") : "#64748b";
+    // Status core LED
+    ctx.fillStyle = connected ? "#22c55e" : "#ef4444";
     ctx.beginPath();
-    ctx.arc(this.radius * 0.18, 0, 2.5, 0, Math.PI * 2);
+    ctx.arc(0, 0, 3.5, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
 
-    // Spring-loaded brush contacts
-    for (const bAngle of this.brushAngles) {
+    // Flippable spring-loaded brush contacts (2 opposing brushes)
+    for (const offset of [0, Math.PI]) {
       ctx.save();
-      ctx.rotate(bAngle);
+      ctx.rotate(this.brushBaseAngle + offset);
 
       // Brush holder
       ctx.fillStyle = "#334155";
       ctx.fillRect(this.radius + 1, -6, 12, 12);
-      ctx.strokeStyle = "#64748b";
+      ctx.strokeStyle = connected ? "#38bdf8" : "#64748b";
       ctx.lineWidth = 1.2;
       ctx.strokeRect(this.radius + 1, -6, 12, 12);
 
-      // Carbon brush tip touching the commutator
+      // Carbon brush tip
       ctx.fillStyle = "#0f172a";
       ctx.fillRect(this.radius - 2, -4, 5, 8);
 
-      // Contact spark glow
-      if (this.active) {
-        const sparkAlpha = this.sparkTimer > 0 ? 0.95 : 0.45;
-        ctx.fillStyle =
-          this.direction > 0
-            ? `rgba(56, 189, 248, ${sparkAlpha})`
-            : `rgba(232, 121, 249, ${sparkAlpha})`;
+      // Contact spark glow when connected or flipping
+      if (connected || this.sparkTimer > 0) {
+        const sparkAlpha = this.sparkTimer > 0 ? 0.95 : 0.6;
+        ctx.fillStyle = connected
+          ? `rgba(56, 189, 248, ${sparkAlpha})`
+          : `rgba(245, 158, 11, ${sparkAlpha})`;
         ctx.beginPath();
-        ctx.arc(this.radius - 1, 0, this.sparkTimer > 0 ? 5 : 3, 0, Math.PI * 2);
+        ctx.arc(this.radius - 1, 0, this.sparkTimer > 0 ? 5 : 3.2, 0, Math.PI * 2);
         ctx.fill();
       }
 
@@ -153,17 +170,17 @@ export class Commutator {
 
     // Interaction prompt when player is nearby
     if (this.isPlayerNear) {
-      ctx.fillStyle = "rgba(13, 17, 23, 0.85)";
-      ctx.fillRect(-38, -this.radius - 28, 76, 18);
+      ctx.fillStyle = "rgba(13, 17, 23, 0.88)";
+      ctx.fillRect(-34, -this.radius - 28, 68, 18);
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 1;
-      ctx.strokeRect(-38, -this.radius - 28, 76, 18);
+      ctx.strokeRect(-34, -this.radius - 28, 68, 18);
 
       ctx.fillStyle = "#e6edf3";
       ctx.font = "600 10px monospace";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText("[E] REVERSE", 0, -this.radius - 19);
+      ctx.fillText("[E] FLIP", 0, -this.radius - 19);
     }
 
     ctx.restore();

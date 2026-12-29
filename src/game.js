@@ -26,11 +26,32 @@ export class Game {
     this.environment = new SubstationEnvironment(canvas.width, canvas.height);
     this.player = new Player(canvas.width / 2, canvas.height / 2 + 110);
 
-    // Interactive rotating commutators with brush contacts
+    // Interactive rotating commutators with flippable brush contacts
     this.commutators = [
-      new Commutator({ x: 244, y: 125, label: "CM-1", speed: 1.8 }),
-      new Commutator({ x: 716, y: 125, label: "CM-2", speed: 1.8 }),
-      new Commutator({ x: 480, y: 421, label: "CM-3", speed: 2.2 }),
+      new Commutator({
+        x: 244,
+        y: 125,
+        label: "CM-1",
+        speed: 1.8,
+        alignment: "vertical",
+        requiredAlignment: "horizontal",
+      }),
+      new Commutator({
+        x: 716,
+        y: 125,
+        label: "CM-2",
+        speed: 1.8,
+        alignment: "horizontal",
+        requiredAlignment: "horizontal",
+      }),
+      new Commutator({
+        x: 480,
+        y: 421,
+        label: "CM-3",
+        speed: 2.2,
+        alignment: "vertical",
+        requiredAlignment: "horizontal",
+      }),
     ];
   }
 
@@ -86,18 +107,21 @@ export class Game {
   }
 
   renderHud(ctx, canvas) {
-    ctx.fillStyle = "rgba(13, 17, 23, 0.75)";
-    ctx.fillRect(16, 16, 410, 32);
-    ctx.strokeStyle = "#263044";
+    const connectedCount = this.commutators.filter((c) => c.isConnected).length;
+    const totalCount = this.commutators.length;
+
+    ctx.fillStyle = "rgba(13, 17, 23, 0.8)";
+    ctx.fillRect(16, 16, 470, 32);
+    ctx.strokeStyle = connectedCount === totalCount ? "#22c55e" : "#263044";
     ctx.lineWidth = 1;
-    ctx.strokeRect(16, 16, 410, 32);
+    ctx.strokeRect(16, 16, 470, 32);
 
     ctx.fillStyle = "#8b949e";
     ctx.font = "500 13px system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     ctx.fillText(
-      "SUBSTATION 01  •  WASD/Arrows or Click/Drag: Move  •  Shift: Sprint",
+      `GRID: ${connectedCount}/${totalCount} CONNECTED  •  E/Space/Click: Flip Brushes`,
       26,
       32
     );
