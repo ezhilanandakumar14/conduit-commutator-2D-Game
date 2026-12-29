@@ -9,6 +9,9 @@ export const GAME_STATES = {
   MENU: "MENU",
   PLAYING: "PLAYING",
   PAUSED: "PAUSED",
+  LEVEL_COMPLETE: "LEVEL_COMPLETE",
+  VICTORY: "VICTORY",
+  GAME_OVER: "GAME_OVER",
 };
 
 /**
@@ -33,15 +36,20 @@ export class Game {
 
     this.level = 1;
     this.levelCompleteTimer = 0;
+    this.endScreenTimer = 0;
+    this.endReason = "";
     this.commutators = [];
     this.surge = {};
     this.loadLevel(1);
   }
 
   loadLevel(level) {
+    this.state = GAME_STATES.PLAYING;
     this.level = level;
     this.hud.level = level;
     this.levelCompleteTimer = 0;
+    this.endScreenTimer = 0;
+    this.endReason = "";
     this.environment.setLevel(level);
 
     // Reset player & shadow enemy
@@ -127,8 +135,30 @@ export class Game {
   }
 
   update(dt) {
-    if (this.state !== GAME_STATES.PLAYING) return;
     this.elapsedTime += dt;
+
+    // Handle end/transition screens
+    if (this.state !== GAME_STATES.PLAYING) {
+      this.endScreenTimer += dt;
+      const confirmPressed =
+        this.input.wasKeyJustPressed("KeyR") ||
+        this.input.wasKeyJustPressed("Space") ||
+        this.input.wasKeyJustPressed("Enter") ||
+        this.input.pointer.justClicked;
+
+      if (confirmPressed && this.endScreenTimer > 0.35) {
+        if (this.state === GAME_STATES.LEVEL_COMPLETE) {
+          this.loadLevel(2);
+        } else if (this.state === GAME_STATES.VICTORY) {
+          this.loadLevel(1);
+        } else if (this.state === GAME_STATES.GAME_OVER) {
+          this.loadLevel(this.level);
+        }
+      }
+      this.input.endFrame();
+      return;
+    }
+
     this.player.update(
       dt,
       this.input,
@@ -142,29 +172,55 @@ export class Game {
 
     this.updateSurge(dt);
 
+    // Lose condition 1: Active voltage surge hits player near a commutator
+    if (this.surge.phase === "ACTIVE") {
+      for (const c of this.commutators) {
+        if (Math.hypot(this.player.x - c.x, this.player.y - c.y) < c.radius + 20) {
+          this.triggerGameOver("ELECTROCUTED BY VOLTAGE SURGE");
+          this.input.endFrame();
+          return;
+        }
+      }
+    }
+
     if (this.shadowHitTimer > 0) {
       this.shadowHitTimer = Math.max(0, this.shadowHitTimer - dt);
     }
+    // Lose condition 2: Shadow enemy catches the player
     if (this.shadowEnemy.update(dt, this.player)) {
       this.shadowHitTimer = 1.2;
+      this.triggerGameOver("CAUGHT BY SHADOW ECHO");
+      this.input.endFrame();
+      return;
     }
 
-    // Advance from Level 1 to Level 2 once all commutators are aligned
+    // Win conditions: Level 1 -> Level Complete; Level 2 -> Victory
     const allAligned = this.commutators.every(
       (c) => c.alignment === c.requiredAlignment
     );
     if (allAligned && this.level === 1) {
       this.levelCompleteTimer += dt;
       if (this.levelCompleteTimer >= 1.5) {
-        this.loadLevel(2);
+        this.state = GAME_STATES.LEVEL_COMPLETE;
+        this.endScreenTimer = 0;
       }
     } else if (allAligned && this.level === 2) {
-      this.levelCompleteTimer = Math.min(3.0, this.levelCompleteTimer + dt);
+      this.levelCompleteTimer += dt;
+      if (this.levelCompleteTimer >= 3.0) {
+        this.state = GAME_STATES.VICTORY;
+        this.endScreenTimer = 0;
+      }
     } else {
       this.levelCompleteTimer = 0;
     }
 
     this.input.endFrame();
+  }
+
+  triggerGameOver(reason) {
+    this.state = GAME_STATES.GAME_OVER;
+    this.endReason = reason;
+    this.endScreenTimer = 0;
   }
 
   updateSurge(dt) {
@@ -205,6 +261,67 @@ export class Game {
       player: this.player,
       commutators: this.commutators,
     });
+    this.renderEndOverlay(ctx, canvas);
+  }
+
+  renderEndOverlay(ctx, canvas) {
+    if (this.state === GAME_STATES.PLAYING) return;
+
+    const fade = Math.min(1, this.endScreenTimer * 3);
+    ctx.save();
+    ctx.fillStyle = `rgba(7, 10, 15, ${(0.78 * fade).toFixed(2)})`;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    const boxW = 460;
+    const boxH = 190;
+    const bx = (canvas.width - boxW) / 2;
+    const by = (canvas.height - boxH) / 2;
+
+    let accent = "#38bdf8";
+    let title = "";
+    let subtitle = "";
+    let action = "";
+
+    if (this.state === GAME_STATES.LEVEL_COMPLETE) {
+      accent = "#22c55e";
+      title = "LEVEL 1 COMPLETE";
+      subtitle = "Direct Current stabilized. Ready for Split-Lane Substation.";
+      action = "[SPACE / CLICK] CONTINUE TO LEVEL 2";
+    } else if (this.state === GAME_STATES.VICTORY) {
+      accent = "#22c55e";
+      title = "SUBSTATION STABILIZED!";
+      subtitle = "All commutators aligned and Direct Current restored.";
+      action = "[R / SPACE / CLICK] PLAY AGAIN";
+    } else if (this.state === GAME_STATES.GAME_OVER) {
+      accent = "#ef4444";
+      title = "SYSTEM OVERLOAD";
+      subtitle = this.endReason || "Connection lost.";
+      action = "[R / SPACE / CLICK] RETRY LEVEL";
+    }
+
+    ctx.globalAlpha = fade;
+    ctx.fillStyle = "#111827";
+    ctx.fillRect(bx, by, boxW, boxH);
+    ctx.strokeStyle = accent;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(bx, by, boxW, boxH);
+
+    ctx.fillStyle = accent;
+    ctx.font = "700 26px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(title, canvas.width / 2, by + 54);
+
+    ctx.fillStyle = "#e6edf3";
+    ctx.font = "500 14px system-ui, sans-serif";
+    ctx.fillText(subtitle, canvas.width / 2, by + 98);
+
+    const pulse = 0.65 + 0.35 * Math.sin(this.elapsedTime * 5);
+    ctx.fillStyle = `rgba(148, 163, 184, ${pulse.toFixed(2)})`;
+    ctx.font = "600 13px monospace";
+    ctx.fillText(action, canvas.width / 2, by + 146);
+
+    ctx.restore();
   }
 
   renderSurgeEffects(ctx, canvas) {
