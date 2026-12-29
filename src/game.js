@@ -132,8 +132,12 @@ class Game {
   update(dt) {
     this.elapsedTime += dt;
 
-    // Handle end/transition screens
+    // Handle end/transition/pause screens
     if (this.state !== GAME_STATES.PLAYING) {
+      if (this.state === GAME_STATES.PAUSED) {
+        this.input.endFrame();
+        return;
+      }
       this.endScreenTimer += dt;
       const confirmPressed =
         this.input.wasKeyJustPressed("KeyR") ||
@@ -142,7 +146,12 @@ class Game {
         this.input.pointer.justClicked;
 
       if (confirmPressed && this.endScreenTimer > 0.35) {
-        if (this.state === GAME_STATES.LEVEL_COMPLETE) {
+        if (this.state === GAME_STATES.PAUSED) {
+      accent = "#38bdf8";
+      title = "GAME PAUSED";
+      subtitle = "Substation operations suspended.";
+      action = "Click RESUME in the top-right corner to continue";
+    } else if (this.state === GAME_STATES.LEVEL_COMPLETE) {
           this.loadLevel(2);
         } else if (this.state === GAME_STATES.VICTORY) {
           this.loadLevel(1);
@@ -299,7 +308,12 @@ class Game {
     let subtitle = "";
     let action = "";
 
-    if (this.state === GAME_STATES.LEVEL_COMPLETE) {
+    if (this.state === GAME_STATES.PAUSED) {
+      accent = "#38bdf8";
+      title = "GAME PAUSED";
+      subtitle = "Substation operations suspended.";
+      action = "Click RESUME in the top-right corner to continue";
+    } else if (this.state === GAME_STATES.LEVEL_COMPLETE) {
       accent = "#22c55e";
       title = "LEVEL 1 COMPLETE";
       subtitle = "Direct Current stabilized. Ready for Split-Lane Substation.";

@@ -11,6 +11,12 @@
     <div id="canvas-wrapper">
       <canvas id="game-canvas" width="960" height="540" aria-label="Conduit Commutator Game Canvas"></canvas>
 
+      <!-- In-Game Top-Right Controls -->
+      <div id="ingame-controls" class="ingame-controls hidden">
+        <button id="btn-pause" class="hud-btn" title="Pause / Resume">PAUSE</button>
+        <button id="btn-restart" class="hud-btn" title="Restart Level (R)">RESTART</button>
+      </div>
+
       <!-- Home Page Overlay -->
       <div id="home-screen" class="overlay-screen">
         <div class="menu-card">
@@ -26,17 +32,22 @@
 
       <!-- About Modal -->
       <div id="about-screen" class="overlay-screen hidden">
-        <div class="menu-card">
+        <div class="menu-card wide">
           <h2 class="modal-title">ABOUT THE GAME</h2>
           <p class="modal-text">
-            You are a substation technician restoring Direct Current (DC) power.
-            Navigate the substation, flip rotating commutator brush contacts to
-            align with the plasma conduits, and maintain steady electrical flow.
+            Restore Direct Current (DC) power in the substation by flipping rotating commutator
+            brush contacts to match the plasma conduits.
           </p>
-          <p class="modal-text">
-            Watch out for cycling <strong>voltage surges</strong> and your own
-            <strong>Shadow Echo</strong> following your path with a delay!
-          </p>
+          <div class="level-guide">
+            <div class="guide-block">
+              <h3>LEVEL 1 — TUTORIAL</h3>
+              <p>Align <strong>CM-1</strong> horizontally and hold DC flow for 1.5s. Avoid cycling voltage surges and your 3.2s Shadow Echo.</p>
+            </div>
+            <div class="guide-block">
+              <h3>LEVEL 2 — SPLIT LANES</h3>
+              <p>Align both <strong>CM-1</strong> (upper lane) and <strong>CM-2</strong> (lower lane) and maintain DC flow for 3.0s with faster surges &amp; a 2.5s Shadow Echo.</p>
+            </div>
+          </div>
           <button id="btn-about-back" class="menu-btn">BACK</button>
         </div>
       </div>
@@ -45,10 +56,10 @@
       <div id="settings-screen" class="overlay-screen hidden">
         <div class="menu-card">
           <h2 class="modal-title">SETTINGS</h2>
-          <label class="setting-row">
+          <div class="setting-row">
             <span>Sound Effects</span>
-            <input type="checkbox" id="toggle-sound" checked />
-          </label>
+            <button id="btn-sound-toggle" class="toggle-btn on">ON</button>
+          </div>
           <button id="btn-settings-back" class="menu-btn">BACK</button>
         </div>
       </div>
