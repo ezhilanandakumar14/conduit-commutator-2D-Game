@@ -5,13 +5,18 @@ export class InputHandler {
   constructor(canvas) {
     this.canvas = canvas;
     this.keys = new Set();
+    this.justPressedKeys = new Set();
     this.pointer = {
       x: 0,
       y: 0,
       isDown: false,
+      justClicked: false,
     };
 
     this._onKeyDown = (e) => {
+      if (!this.keys.has(e.code)) {
+        this.justPressedKeys.add(e.code);
+      }
       this.keys.add(e.code);
     };
 
@@ -29,6 +34,9 @@ export class InputHandler {
 
     this._onPointerDown = (e) => {
       this._onPointerMove(e);
+      if (!this.pointer.isDown) {
+        this.pointer.justClicked = true;
+      }
       this.pointer.isDown = true;
     };
 
@@ -45,6 +53,15 @@ export class InputHandler {
 
   isKeyDown(code) {
     return this.keys.has(code);
+  }
+
+  wasKeyJustPressed(code) {
+    return this.justPressedKeys.has(code);
+  }
+
+  endFrame() {
+    this.justPressedKeys.clear();
+    this.pointer.justClicked = false;
   }
 
   destroy() {

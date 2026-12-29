@@ -1,6 +1,7 @@
 import { InputHandler } from "./input.js";
 import { Player } from "./player.js";
 import { SubstationEnvironment } from "./environment.js";
+import { Commutator } from "./commutator.js";
 
 export const GAME_STATES = {
   MENU: "MENU",
@@ -24,6 +25,13 @@ export class Game {
 
     this.environment = new SubstationEnvironment(canvas.width, canvas.height);
     this.player = new Player(canvas.width / 2, canvas.height / 2 + 110);
+
+    // Interactive rotating commutators with brush contacts
+    this.commutators = [
+      new Commutator({ x: 244, y: 125, label: "CM-1", speed: 1.8 }),
+      new Commutator({ x: 716, y: 125, label: "CM-2", speed: 1.8 }),
+      new Commutator({ x: 480, y: 421, label: "CM-3", speed: 2.2 }),
+    ];
   }
 
   start() {
@@ -57,6 +65,12 @@ export class Game {
       { width: this.canvas.width, height: this.canvas.height },
       this.environment.obstacles
     );
+
+    for (const c of this.commutators) {
+      c.update(dt, this.player, this.input);
+    }
+
+    this.input.endFrame();
   }
 
   render() {
@@ -64,6 +78,9 @@ export class Game {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     this.environment.render(ctx, this.elapsedTime);
+    for (const c of this.commutators) {
+      c.render(ctx);
+    }
     this.player.render(ctx);
     this.renderHud(ctx, canvas);
   }
