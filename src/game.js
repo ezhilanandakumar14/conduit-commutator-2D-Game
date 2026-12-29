@@ -2,6 +2,7 @@ import { InputHandler } from "./input.js";
 import { Player } from "./player.js";
 import { SubstationEnvironment } from "./environment.js";
 import { Commutator } from "./commutator.js";
+import { Hud } from "./hud.js";
 
 export const GAME_STATES = {
   MENU: "MENU",
@@ -25,6 +26,7 @@ export class Game {
 
     this.environment = new SubstationEnvironment(canvas.width, canvas.height);
     this.player = new Player(canvas.width / 2, canvas.height / 2 + 110);
+    this.hud = new Hud();
 
     // Interactive rotating commutators with flippable brush contacts
     this.commutators = [
@@ -103,27 +105,9 @@ export class Game {
       c.render(ctx);
     }
     this.player.render(ctx);
-    this.renderHud(ctx, canvas);
-  }
-
-  renderHud(ctx, canvas) {
-    const connectedCount = this.commutators.filter((c) => c.isConnected).length;
-    const totalCount = this.commutators.length;
-
-    ctx.fillStyle = "rgba(13, 17, 23, 0.8)";
-    ctx.fillRect(16, 16, 470, 32);
-    ctx.strokeStyle = connectedCount === totalCount ? "#22c55e" : "#263044";
-    ctx.lineWidth = 1;
-    ctx.strokeRect(16, 16, 470, 32);
-
-    ctx.fillStyle = "#8b949e";
-    ctx.font = "500 13px system-ui, sans-serif";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText(
-      `GRID: ${connectedCount}/${totalCount} CONNECTED  •  E/Space/Click: Flip Brushes`,
-      26,
-      32
-    );
+    this.hud.render(ctx, canvas.width, {
+      player: this.player,
+      commutators: this.commutators,
+    });
   }
 }
