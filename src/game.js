@@ -3,6 +3,7 @@ import { Player } from "./player.js";
 import { SubstationEnvironment } from "./environment.js";
 import { Commutator } from "./commutator.js";
 import { Hud } from "./hud.js";
+import { ShadowEnemy } from "./shadowEnemy.js";
 
 export const GAME_STATES = {
   MENU: "MENU",
@@ -26,6 +27,8 @@ export class Game {
 
     this.environment = new SubstationEnvironment(canvas.width, canvas.height);
     this.player = new Player(canvas.width / 2, canvas.height / 2 + 110);
+    this.shadowEnemy = new ShadowEnemy(this.player.x, this.player.y, 3.0);
+    this.shadowHitTimer = 0;
     this.hud = new Hud();
 
     // Level 1 (Tutorial): Single commutator with basic alignment challenge
@@ -87,6 +90,14 @@ export class Game {
     }
 
     this.updateSurge(dt);
+
+    if (this.shadowHitTimer > 0) {
+      this.shadowHitTimer = Math.max(0, this.shadowHitTimer - dt);
+    }
+    if (this.shadowEnemy.update(dt, this.player)) {
+      this.shadowHitTimer = 1.2;
+    }
+
     this.input.endFrame();
   }
 
@@ -115,7 +126,14 @@ export class Game {
       c.render(ctx);
     }
     this.renderSurgeEffects(ctx, canvas);
+    this.shadowEnemy.render(ctx);
     this.player.render(ctx);
+    if (this.shadowHitTimer > 0) {
+      ctx.save();
+      ctx.fillStyle = "rgba(239, 68, 68, 0.22)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+    }
     this.renderTutorialPrompt(ctx, canvas);
     this.hud.render(ctx, canvas.width, {
       player: this.player,
