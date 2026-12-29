@@ -39,6 +39,15 @@ export class Game {
         requiredAlignment: "horizontal",
       }),
     ];
+
+    // Cycling voltage surge state (fair timing: 7s calm -> 2.5s warning -> 2s surge)
+    this.surge = {
+      phase: "CALM", // "CALM" | "WARNING" | "ACTIVE"
+      timer: 7.0,
+      calmDuration: 7.0,
+      warningDuration: 2.5,
+      activeDuration: 2.0,
+    };
   }
 
   start() {
@@ -77,7 +86,24 @@ export class Game {
       c.update(dt, this.player, this.input);
     }
 
+    this.updateSurge(dt);
     this.input.endFrame();
+  }
+
+  updateSurge(dt) {
+    this.surge.timer -= dt;
+    if (this.surge.timer <= 0) {
+      if (this.surge.phase === "CALM") {
+        this.surge.phase = "WARNING";
+        this.surge.timer = this.surge.warningDuration;
+      } else if (this.surge.phase === "WARNING") {
+        this.surge.phase = "ACTIVE";
+        this.surge.timer = this.surge.activeDuration;
+      } else {
+        this.surge.phase = "CALM";
+        this.surge.timer = this.surge.calmDuration;
+      }
+    }
   }
 
   render() {
@@ -88,12 +114,84 @@ export class Game {
     for (const c of this.commutators) {
       c.render(ctx);
     }
+    this.renderSurgeEffects(ctx, canvas);
     this.player.render(ctx);
     this.renderTutorialPrompt(ctx, canvas);
     this.hud.render(ctx, canvas.width, {
       player: this.player,
       commutators: this.commutators,
     });
+  }
+
+  renderSurgeEffects(ctx, canvas) {
+    const { phase, timer } = this.surge;
+    if (phase === "CALM") return;
+
+    ctx.save();
+    if (phase === "WARNING") {
+      const pulse = 0.35 + 0.35 * Math.sin(this.elapsedTime * 12);
+      // Pulsing amber warning border
+      ctx.strokeStyle = `rgba(245, 158, 11, ${pulse.toFixed(2)})`;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+      // Warning banner
+      ctx.fillStyle = "rgba(120, 53, 15, 0.85)";
+      ctx.fillRect(canvas.width / 2 - 190, 64, 380, 26);
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(canvas.width / 2 - 190, 64, 380, 26);
+
+      ctx.fillStyle = "#fef3c7";
+      ctx.font = "700 12px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        `! VOLTAGE SURGE IN ${timer.toFixed(1)}s — CLEAR CONDUITS !`,
+        canvas.width / 2,
+        77
+      );
+    } else if (phase === "ACTIVE") {
+      const flash = 0.25 + 0.2 * Math.sin(this.elapsedTime * 28);
+      // Red/cyan high-voltage perimeter flash
+      ctx.strokeStyle = `rgba(239, 68, 68, ${flash + 0.45})`;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+      // Subtle screen tint
+      ctx.fillStyle = `rgba(56, 189, 248, ${(flash * 0.25).toFixed(2)})`;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Jagged electric arc along top conduit
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(244, 125);
+      for (let x = 264; x <= 700; x += 24) {
+        const jitterY = 125 + (Math.sin(x * 0.7 + this.elapsedTime * 40) * 10);
+        ctx.lineTo(x, jitterY);
+      }
+      ctx.lineTo(716, 125);
+      ctx.stroke();
+
+      // Active surge banner
+      ctx.fillStyle = "rgba(127, 29, 29, 0.9)";
+      ctx.fillRect(canvas.width / 2 - 150, 64, 300, 26);
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(canvas.width / 2 - 150, 64, 300, 26);
+
+      ctx.fillStyle = "#fee2e2";
+      ctx.font = "700 12px monospace";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(
+        `⚡ VOLTAGE SURGE ACTIVE (${timer.toFixed(1)}s)`,
+        canvas.width / 2,
+        77
+      );
+    }
+    ctx.restore();
   }
 
   renderTutorialPrompt(ctx, canvas) {
