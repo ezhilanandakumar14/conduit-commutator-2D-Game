@@ -31,26 +31,77 @@ export class Game {
     this.shadowHitTimer = 0;
     this.hud = new Hud();
 
-    // Level 1 (Tutorial): Single commutator with basic alignment challenge
-    this.commutators = [
-      new Commutator({
-        x: 480,
-        y: 125,
-        label: "CM-1",
-        speed: 1.5,
-        alignment: "vertical",
-        requiredAlignment: "horizontal",
-      }),
-    ];
+    this.level = 1;
+    this.levelCompleteTimer = 0;
+    this.commutators = [];
+    this.surge = {};
+    this.loadLevel(1);
+  }
 
-    // Cycling voltage surge state (fair timing: 7s calm -> 2.5s warning -> 2s surge)
-    this.surge = {
-      phase: "CALM", // "CALM" | "WARNING" | "ACTIVE"
-      timer: 7.0,
-      calmDuration: 7.0,
-      warningDuration: 2.5,
-      activeDuration: 2.0,
-    };
+  loadLevel(level) {
+    this.level = level;
+    this.hud.level = level;
+    this.levelCompleteTimer = 0;
+    this.environment.setLevel(level);
+
+    // Reset player & shadow enemy
+    this.player.x = this.canvas.width / 2;
+    this.player.y = this.canvas.height / 2 + 110;
+    this.player.vx = 0;
+    this.player.vy = 0;
+    this.player.moveTarget = null;
+
+    const shadowDelay = level >= 2 ? 2.2 : 3.0;
+    this.shadowEnemy = new ShadowEnemy(this.player.x, this.player.y, shadowDelay);
+    this.shadowHitTimer = 0;
+
+    if (level === 1) {
+      // Level 1 (Tutorial): Single commutator
+      this.commutators = [
+        new Commutator({
+          x: 480,
+          y: 125,
+          label: "CM-1",
+          speed: 1.5,
+          alignment: "vertical",
+          requiredAlignment: "horizontal",
+        }),
+      ];
+      this.surge = {
+        phase: "CALM",
+        timer: 7.0,
+        calmDuration: 7.0,
+        warningDuration: 2.5,
+        activeDuration: 2.0,
+      };
+    } else {
+      // Level 2: Two commutator targets on split lanes + increased difficulty
+      this.commutators = [
+        new Commutator({
+          x: 244,
+          y: 125,
+          label: "CM-1",
+          speed: 2.4,
+          alignment: "vertical",
+          requiredAlignment: "horizontal",
+        }),
+        new Commutator({
+          x: 716,
+          y: 421,
+          label: "CM-2",
+          speed: 2.4,
+          alignment: "vertical",
+          requiredAlignment: "horizontal",
+        }),
+      ];
+      this.surge = {
+        phase: "CALM",
+        timer: 5.0,
+        calmDuration: 5.0,
+        warningDuration: 2.0,
+        activeDuration: 2.2,
+      };
+    }
   }
 
   start() {
@@ -96,6 +147,19 @@ export class Game {
     }
     if (this.shadowEnemy.update(dt, this.player)) {
       this.shadowHitTimer = 1.2;
+    }
+
+    // Advance from Level 1 to Level 2 once all commutators are aligned
+    const allAligned = this.commutators.every(
+      (c) => c.alignment === c.requiredAlignment
+    );
+    if (allAligned && this.level === 1) {
+      this.levelCompleteTimer += dt;
+      if (this.levelCompleteTimer >= 1.5) {
+        this.loadLevel(2);
+      }
+    } else {
+      this.levelCompleteTimer = 0;
     }
 
     this.input.endFrame();
@@ -217,9 +281,16 @@ export class Game {
       (c) => c.alignment === c.requiredAlignment
     );
 
-    const text = allAligned
-      ? "CIRCUIT COMPLETE! Direct Current is flowing through CM-1."
-      : "TUTORIAL: Move to CM-1 (WASD / Click) and press [E] or Click it to align the brushes.";
+    let text;
+    if (this.level === 1) {
+      text = allAligned
+        ? "CIRCUIT COMPLETE! Advancing to Level 2..."
+        : "TUTORIAL: Move to CM-1 (WASD / Click) and press [E] or Click it to align the brushes.";
+    } else {
+      text = allAligned
+        ? "LEVEL 2 COMPLETE! All split-lane commutators aligned."
+        : "LEVEL 2: Align both CM-1 (top-left) and CM-2 (bottom-right) while avoiding surges & shadow.";
+    }
 
     ctx.save();
     ctx.fillStyle = "rgba(11, 15, 23, 0.85)";

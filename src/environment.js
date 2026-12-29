@@ -43,7 +43,7 @@ export class SubstationEnvironment {
     ];
 
     // Solid obstacles (AABB) that block player movement
-    this.obstacles = [
+    this.baseObstacles = [
       { x: 96, y: 94, w: 68, h: 48, type: "transformer" },
       { x: 796, y: 94, w: 68, h: 48, type: "transformer" },
       { x: 96, y: 396, w: 68, h: 48, type: "breaker" },
@@ -52,6 +52,23 @@ export class SubstationEnvironment {
       { x: 300, y: 248, w: 32, h: 44, type: "capacitor" },
       { x: 628, y: 248, w: 32, h: 44, type: "capacitor" },
     ];
+
+    // Additional obstacles for Level 2 split lanes
+    this.level2Obstacles = [
+      { x: 390, y: 150, w: 34, h: 44, type: "capacitor" },
+      { x: 536, y: 346, w: 34, h: 44, type: "capacitor" },
+      { x: 185, y: 248, w: 48, h: 44, type: "breaker" },
+      { x: 727, y: 248, w: 48, h: 44, type: "breaker" },
+    ];
+
+    this.obstacles = [...this.baseObstacles];
+  }
+
+  setLevel(level) {
+    this.obstacles =
+      level >= 2
+        ? [...this.baseObstacles, ...this.level2Obstacles]
+        : [...this.baseObstacles];
   }
 
   render(ctx, elapsedTime, commutators = []) {
