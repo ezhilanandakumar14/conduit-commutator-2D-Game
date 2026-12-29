@@ -1,7 +1,7 @@
 /**
  * Tracks keyboard and pointer input state for the game.
  */
-export class InputHandler {
+class InputHandler {
   constructor(canvas) {
     this.canvas = canvas;
     this.keys = new Set();

@@ -2,7 +2,7 @@
  * Lightweight Web Audio API synthesizer for electrical & UI sound effects.
  * Zero external audio files required.
  */
-export class SoundManager {
+class SoundManager {
   constructor() {
     this.ctx = null;
     this.muted = false;

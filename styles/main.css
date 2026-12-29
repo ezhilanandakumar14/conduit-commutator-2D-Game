@@ -27,15 +27,126 @@ body {
   padding: 16px;
 }
 
-#game-canvas {
-  display: block;
+#canvas-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   max-width: 100%;
   max-height: calc(100% - 64px);
   aspect-ratio: 16 / 9;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
   background-color: #111622;
   border: 1px solid #263044;
   border-radius: 6px;
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.overlay-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(7, 10, 15, 0.86);
+  border-radius: 6px;
+  z-index: 10;
+}
+
+.overlay-screen.hidden {
+  display: none;
+}
+
+.menu-card {
+  width: 400px;
+  max-width: 90%;
+  padding: 28px 32px;
+  background: #111827;
+  border: 1.5px solid #38bdf8;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.game-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #38bdf8;
+  margin-bottom: 6px;
+}
+
+.game-subtitle {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-bottom: 22px;
+}
+
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 14px;
+}
+
+.modal-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #cbd5e1;
+  margin-bottom: 14px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.menu-btn {
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #e6edf3;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.menu-btn:hover {
+  background: #283548;
+  border-color: #38bdf8;
+}
+
+.menu-btn.primary {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.menu-btn.primary:hover {
+  background: #0369a1;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 5px;
+  font-size: 14px;
+  color: #e6edf3;
+  cursor: pointer;
 }
 
 #instructions {

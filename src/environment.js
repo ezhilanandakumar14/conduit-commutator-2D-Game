@@ -2,7 +2,7 @@
  * Manages the substation environment: floor, platforms, relay trenches,
  * plasma conduits, electrical wires, and solid obstacles.
  */
-export class SubstationEnvironment {
+class SubstationEnvironment {
   constructor(width, height) {
     this.width = width;
     this.height = height;

@@ -2,7 +2,7 @@
  * A rotating electrical commutator with segmented copper rotor,
  * flippable brush contact alignment, and electrical connection state.
  */
-export class Commutator {
+class Commutator {
   constructor({
     x,
     y,

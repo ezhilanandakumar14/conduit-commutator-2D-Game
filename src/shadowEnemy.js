@@ -2,7 +2,7 @@
  * A shadow enemy that replays the player's previous path with a 3-second delay
  * and detects collisions with the player.
  */
-export class ShadowEnemy {
+class ShadowEnemy {
   constructor(startX, startY, delaySeconds = 3.0) {
     this.x = startX;
     this.y = startY;

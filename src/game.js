@@ -1,13 +1,4 @@
-import { InputHandler } from "./input.js";
-import { Player } from "./player.js";
-import { SubstationEnvironment } from "./environment.js";
-import { Commutator } from "./commutator.js";
-import { Hud } from "./hud.js";
-import { ShadowEnemy } from "./shadowEnemy.js";
-import { SoundManager } from "./sound.js";
-import { ParticleSystem } from "./particles.js";
-
-export const GAME_STATES = {
+const GAME_STATES = {
   MENU: "MENU",
   PLAYING: "PLAYING",
   PAUSED: "PAUSED",
@@ -19,7 +10,7 @@ export const GAME_STATES = {
 /**
  * Core game controller managing the main loop, state, update, and render.
  */
-export class Game {
+class Game {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");

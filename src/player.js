@@ -2,7 +2,7 @@
  * Represents the player character in the substation with smooth keyboard
  * and mouse movement controls, plus procedural animations.
  */
-export class Player {
+class Player {
   constructor(x, y) {
     this.x = x;
     this.y = y;

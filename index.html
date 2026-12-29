@@ -8,7 +8,52 @@
 </head>
 <body>
   <main id="game-container">
-    <canvas id="game-canvas" width="960" height="540" aria-label="Conduit Commutator Game Canvas"></canvas>
+    <div id="canvas-wrapper">
+      <canvas id="game-canvas" width="960" height="540" aria-label="Conduit Commutator Game Canvas"></canvas>
+
+      <!-- Home Page Overlay -->
+      <div id="home-screen" class="overlay-screen">
+        <div class="menu-card">
+          <h1 class="game-title">CONDUIT COMMUTATOR</h1>
+          <p class="game-subtitle">Substation Direct Current Puzzle</p>
+          <div class="menu-buttons">
+            <button id="btn-start" class="menu-btn primary">START GAME</button>
+            <button id="btn-about" class="menu-btn">ABOUT THE GAME</button>
+            <button id="btn-settings" class="menu-btn">SETTINGS</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- About Modal -->
+      <div id="about-screen" class="overlay-screen hidden">
+        <div class="menu-card">
+          <h2 class="modal-title">ABOUT THE GAME</h2>
+          <p class="modal-text">
+            You are a substation technician restoring Direct Current (DC) power.
+            Navigate the substation, flip rotating commutator brush contacts to
+            align with the plasma conduits, and maintain steady electrical flow.
+          </p>
+          <p class="modal-text">
+            Watch out for cycling <strong>voltage surges</strong> and your own
+            <strong>Shadow Echo</strong> following your path with a delay!
+          </p>
+          <button id="btn-about-back" class="menu-btn">BACK</button>
+        </div>
+      </div>
+
+      <!-- Settings Modal -->
+      <div id="settings-screen" class="overlay-screen hidden">
+        <div class="menu-card">
+          <h2 class="modal-title">SETTINGS</h2>
+          <label class="setting-row">
+            <span>Sound Effects</span>
+            <input type="checkbox" id="toggle-sound" checked />
+          </label>
+          <button id="btn-settings-back" class="menu-btn">BACK</button>
+        </div>
+      </div>
+    </div>
+
     <section id="instructions" aria-label="Game Instructions">
       <div class="instruction-item">
         <strong>Move:</strong> WASD / Arrows or Click &amp; Drag (Shift to Sprint)
@@ -22,6 +67,15 @@
     </section>
   </main>
 
-  <script type="module" src="src/main.js"></script>
+  <script defer src="src/input.js"></script>
+  <script defer src="src/player.js"></script>
+  <script defer src="src/environment.js"></script>
+  <script defer src="src/commutator.js"></script>
+  <script defer src="src/hud.js"></script>
+  <script defer src="src/shadowEnemy.js"></script>
+  <script defer src="src/sound.js"></script>
+  <script defer src="src/particles.js"></script>
+  <script defer src="src/game.js"></script>
+  <script defer src="src/main.js"></script>
 </body>
 </html>

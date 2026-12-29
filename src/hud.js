@@ -2,7 +2,7 @@
  * Renders the top HUD bar showing player status, electricity flow,
  * level number, and commutator alignment progress.
  */
-export class Hud {
+class Hud {
   constructor() {
     this.level = 1;
   }

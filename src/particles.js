@@ -1,7 +1,7 @@
 /**
  * Lightweight 2D particle system for commutator sparks and electrical bursts.
  */
-export class ParticleSystem {
+class ParticleSystem {
   constructor() {
     this.particles = [];
   }
