@@ -57,7 +57,7 @@ export class ShadowEnemy {
     if (this.hitCooldown <= 0) {
       const dist = Math.hypot(player.x - this.x, player.y - this.y);
       if (dist < player.radius + this.radius - 4) {
-        this.hitCooldown = 1.2;
+        this.hitCooldown = 1.5;
         return true; // Collision occurred
       }
     }

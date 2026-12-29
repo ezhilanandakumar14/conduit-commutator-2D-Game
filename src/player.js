@@ -10,9 +10,9 @@ export class Player {
     this.vy = 0;
 
     this.radius = 16;
-    this.walkSpeed = 200; // pixels per second
-    this.sprintSpeed = 310;
-    this.acceleration = 14; // responsiveness
+    this.walkSpeed = 215; // pixels per second
+    this.sprintSpeed = 325;
+    this.acceleration = 15; // responsiveness
     this.angle = 0; // facing direction in radians
 
     // Mouse click/drag movement target

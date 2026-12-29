@@ -51,7 +51,7 @@ export class Game {
     this.player.vy = 0;
     this.player.moveTarget = null;
 
-    const shadowDelay = level >= 2 ? 2.2 : 3.0;
+    const shadowDelay = level >= 2 ? 2.5 : 3.2;
     this.shadowEnemy = new ShadowEnemy(this.player.x, this.player.y, shadowDelay);
     this.shadowHitTimer = 0;
 
@@ -62,17 +62,17 @@ export class Game {
           x: 480,
           y: 125,
           label: "CM-1",
-          speed: 1.5,
+          speed: 1.4,
           alignment: "vertical",
           requiredAlignment: "horizontal",
         }),
       ];
       this.surge = {
         phase: "CALM",
-        timer: 7.0,
-        calmDuration: 7.0,
-        warningDuration: 2.5,
-        activeDuration: 2.0,
+        timer: 8.0,
+        calmDuration: 8.0,
+        warningDuration: 2.8,
+        activeDuration: 1.8,
       };
     } else {
       // Level 2: Two commutator targets on split lanes + increased difficulty
@@ -81,7 +81,7 @@ export class Game {
           x: 244,
           y: 125,
           label: "CM-1",
-          speed: 2.4,
+          speed: 2.0,
           alignment: "vertical",
           requiredAlignment: "horizontal",
         }),
@@ -89,17 +89,17 @@ export class Game {
           x: 716,
           y: 421,
           label: "CM-2",
-          speed: 2.4,
+          speed: 2.0,
           alignment: "vertical",
           requiredAlignment: "horizontal",
         }),
       ];
       this.surge = {
         phase: "CALM",
-        timer: 5.0,
-        calmDuration: 5.0,
-        warningDuration: 2.0,
-        activeDuration: 2.2,
+        timer: 6.0,
+        calmDuration: 6.0,
+        warningDuration: 2.4,
+        activeDuration: 2.0,
       };
     }
   }
