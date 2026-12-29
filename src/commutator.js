@@ -26,13 +26,15 @@ export class Commutator {
     this.brushBaseAngle = alignment === "horizontal" ? 0 : Math.PI / 2;
 
     this.angle = 0;
+    this.currentSpeed = speed;
+    this.brushContact = true;
     this.interactRadius = radius + 34;
     this.isPlayerNear = false;
     this.sparkTimer = 0;
   }
 
   get isConnected() {
-    return this.alignment === this.requiredAlignment;
+    return this.alignment === this.requiredAlignment && this.brushContact;
   }
 
   update(dt, player, input) {
@@ -50,12 +52,23 @@ export class Commutator {
       this.flip();
     }
 
-    // Rotate commutator rotor
-    this.angle += this.speed * (this.isConnected ? 1 : 0.4) * dt;
+    // Smoothly interpolate rotor speed based on alignment
+    const targetSpeed = this.alignment === this.requiredAlignment ? this.speed : this.speed * 0.35;
+    this.currentSpeed += (targetSpeed - this.currentSpeed) * Math.min(1, dt * 6);
+    this.angle += this.currentSpeed * dt;
 
     // Smoothly animate brush assembly toward target alignment angle
     const targetBrushAngle = this.alignment === "horizontal" ? 0 : Math.PI / 2;
     this.brushBaseAngle += (targetBrushAngle - this.brushBaseAngle) * Math.min(1, dt * 14);
+
+    // Check if the rotating copper segments are currently under the brush contacts
+    const step = (Math.PI * 2) / this.segments;
+    const gap = 0.14;
+    const localAngle =
+      (((this.brushBaseAngle - this.angle) % (Math.PI * 2)) + Math.PI * 2) %
+      (Math.PI * 2);
+    const segAngle = localAngle % step;
+    this.brushContact = segAngle >= gap && segAngle <= step - gap;
 
     if (this.sparkTimer > 0) {
       this.sparkTimer = Math.max(0, this.sparkTimer - dt);
