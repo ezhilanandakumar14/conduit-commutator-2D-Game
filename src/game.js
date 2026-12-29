@@ -98,7 +98,7 @@ export class Game {
     const { ctx, canvas } = this;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    this.environment.render(ctx, this.elapsedTime);
+    this.environment.render(ctx, this.elapsedTime, this.commutators);
     for (const c of this.commutators) {
       c.render(ctx);
     }

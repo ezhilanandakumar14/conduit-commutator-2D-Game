@@ -54,13 +54,18 @@ export class SubstationEnvironment {
     ];
   }
 
-  render(ctx, elapsedTime) {
+  render(ctx, elapsedTime, commutators = []) {
+    const cm1 = commutators[0]?.isConnected ?? false;
+    const cm2 = commutators[1]?.isConnected ?? false;
+    const cm3 = commutators[2]?.isConnected ?? false;
+    const allConnected = commutators.length > 0 && cm1 && cm2 && cm3;
+
     this.renderFloor(ctx);
     this.renderPlatforms(ctx);
     this.renderTrenches(ctx);
-    this.renderWires(ctx, elapsedTime);
-    this.renderPlasmaConduits(ctx, elapsedTime);
-    this.renderObstacles(ctx, elapsedTime);
+    this.renderWires(ctx, elapsedTime, allConnected);
+    this.renderPlasmaConduits(ctx, elapsedTime, [cm1 && cm2, cm3, cm2, cm1]);
+    this.renderObstacles(ctx, elapsedTime, allConnected);
   }
 
   renderFloor(ctx) {
@@ -155,7 +160,7 @@ export class SubstationEnvironment {
     }
   }
 
-  renderWires(ctx, elapsedTime) {
+  renderWires(ctx, elapsedTime, allConnected = false) {
     for (const w of this.wires) {
       // Wire shadow
       ctx.strokeStyle = "rgba(0, 0, 0, 0.4)";
@@ -173,51 +178,78 @@ export class SubstationEnvironment {
       ctx.quadraticCurveTo(w.cx, w.cy, w.x2, w.y2);
       ctx.stroke();
 
-      // Subtle traveling current glint
-      const t = (elapsedTime * 0.45) % 1;
-      const inv = 1 - t;
-      const px = inv * inv * w.x1 + 2 * inv * t * w.cx + t * t * w.x2;
-      const py = inv * inv * w.y1 + 2 * inv * t * w.cy + t * t * w.y2;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-      ctx.beginPath();
-      ctx.arc(px, py, 2, 0, Math.PI * 2);
-      ctx.fill();
+      // Traveling DC current glint when energized
+      if (allConnected) {
+        const t = (elapsedTime * 0.65) % 1;
+        const inv = 1 - t;
+        const px = inv * inv * w.x1 + 2 * inv * t * w.cx + t * t * w.x2;
+        const py = inv * inv * w.y1 + 2 * inv * t * w.cy + t * t * w.y2;
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(px, py, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
   }
 
-  renderPlasmaConduits(ctx, elapsedTime) {
+  renderPlasmaConduits(ctx, elapsedTime, conduitStates = []) {
     const pulse = 0.7 + 0.3 * Math.sin(elapsedTime * 4);
 
-    for (const c of this.plasmaConduits) {
-      // Outer plasma glow
+    this.plasmaConduits.forEach((c, idx) => {
+      const isPowered = conduitStates[idx] ?? true;
+
       ctx.save();
-      ctx.strokeStyle = c.glow;
-      ctx.lineWidth = 12 * pulse;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(c.x1, c.y1);
-      ctx.lineTo(c.x2, c.y2);
-      ctx.stroke();
+      if (isPowered) {
+        // Outer plasma glow
+        ctx.strokeStyle = c.glow;
+        ctx.lineWidth = 12 * pulse;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(c.x1, c.y1);
+        ctx.lineTo(c.x2, c.y2);
+        ctx.stroke();
 
-      // Core plasma stream
-      ctx.strokeStyle = c.color;
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(c.x1, c.y1);
-      ctx.lineTo(c.x2, c.y2);
-      ctx.stroke();
+        // Core plasma stream
+        ctx.strokeStyle = c.color;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(c.x1, c.y1);
+        ctx.lineTo(c.x2, c.y2);
+        ctx.stroke();
 
-      // Specular highlight
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.moveTo(c.x1, c.y1 - 1);
-      ctx.lineTo(c.x2, c.y2 - 1);
-      ctx.stroke();
+        // Direct Current (DC) directional flow particles
+        const dx = c.x2 - c.x1;
+        const dy = c.y2 - c.y1;
+        const len = Math.hypot(dx, dy);
+        const spacing = 36;
+        const count = Math.floor(len / spacing);
+        const offset = (elapsedTime * 90) % spacing;
+
+        ctx.fillStyle = "#ffffff";
+        for (let i = 0; i < count; i++) {
+          const d = (i * spacing + offset) % len;
+          const t = d / len;
+          const px = c.x1 + dx * t;
+          const py = c.y1 + dy * t;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.4, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else {
+        // Unpowered / disconnected conduit
+        ctx.strokeStyle = "rgba(71, 85, 105, 0.45)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.moveTo(c.x1, c.y1);
+        ctx.lineTo(c.x2, c.y2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
 
       // End-cap couplings
       ctx.fillStyle = "#334155";
-      ctx.strokeStyle = "#64748b";
+      ctx.strokeStyle = isPowered ? "#94a3b8" : "#475569";
       ctx.lineWidth = 1.5;
       for (const [ex, ey] of [
         [c.x1, c.y1],
@@ -229,10 +261,10 @@ export class SubstationEnvironment {
         ctx.stroke();
       }
       ctx.restore();
-    }
+    });
   }
 
-  renderObstacles(ctx, elapsedTime) {
+  renderObstacles(ctx, elapsedTime, allConnected = false) {
     const blink = Math.sin(elapsedTime * 3.5) > 0;
 
     for (const o of this.obstacles) {
