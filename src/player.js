@@ -25,7 +25,7 @@ export class Player {
     this.idleTime = 0;
   }
 
-  update(dt, input, bounds) {
+  update(dt, input, bounds, obstacles = []) {
     const pad = this.radius + 10;
     const minX = pad;
     const maxX = bounds.width - pad;
@@ -96,7 +96,25 @@ export class Player {
     this.x += this.vx * dt;
     this.y += this.vy * dt;
 
-    // 4. Keep player inside game boundaries
+    // 4. Resolve obstacle collisions (circle vs AABB)
+    for (const obs of obstacles) {
+      const closestX = Math.max(obs.x, Math.min(this.x, obs.x + obs.w));
+      const closestY = Math.max(obs.y, Math.min(this.y, obs.y + obs.h));
+      const distX = this.x - closestX;
+      const distY = this.y - closestY;
+      const distSq = distX * distX + distY * distY;
+
+      if (distSq < this.radius * this.radius) {
+        const dist = Math.sqrt(distSq) || 0.001;
+        const overlap = this.radius - dist;
+        const nx = distX / dist;
+        const ny = distY / dist;
+        this.x += nx * overlap;
+        this.y += ny * overlap;
+      }
+    }
+
+    // 5. Keep player inside game boundaries
     if (this.x < minX) {
       this.x = minX;
       this.vx = 0;
