@@ -155,15 +155,15 @@ export class Game {
 
   renderHud(ctx, canvas) {
     ctx.fillStyle = "rgba(13, 17, 23, 0.75)";
-    ctx.fillRect(16, 16, 250, 32);
+    ctx.fillRect(16, 16, 330, 32);
     ctx.strokeStyle = "#263044";
     ctx.lineWidth = 1;
-    ctx.strokeRect(16, 16, 250, 32);
+    ctx.strokeRect(16, 16, 330, 32);
 
     ctx.fillStyle = "#8b949e";
     ctx.font = "500 13px system-ui, sans-serif";
     ctx.textAlign = "left";
     ctx.textBaseline = "middle";
-    ctx.fillText("SUBSTATION 01  •  WASD / Arrows to move", 26, 32);
+    ctx.fillText("SUBSTATION 01  •  WASD / Arrows: Move  •  Shift: Sprint", 26, 32);
   }
 }
