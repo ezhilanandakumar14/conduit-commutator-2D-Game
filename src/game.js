@@ -158,6 +158,8 @@ export class Game {
       if (this.levelCompleteTimer >= 1.5) {
         this.loadLevel(2);
       }
+    } else if (allAligned && this.level === 2) {
+      this.levelCompleteTimer = Math.min(3.0, this.levelCompleteTimer + dt);
     } else {
       this.levelCompleteTimer = 0;
     }
@@ -287,9 +289,14 @@ export class Game {
         ? "CIRCUIT COMPLETE! Advancing to Level 2..."
         : "TUTORIAL: Move to CM-1 (WASD / Click) and press [E] or Click it to align the brushes.";
     } else {
-      text = allAligned
-        ? "LEVEL 2 COMPLETE! All split-lane commutators aligned."
-        : "LEVEL 2: Align both CM-1 (top-left) and CM-2 (bottom-right) while avoiding surges & shadow.";
+      if (!allAligned) {
+        text =
+          "LEVEL 2: Align BOTH CM-1 (upper lane) and CM-2 (lower lane) to power both lanes.";
+      } else if (this.levelCompleteTimer < 3.0) {
+        text = `BOTH LANES ENERGIZED! Maintain DC flow (${this.levelCompleteTimer.toFixed(1)}s / 3.0s)`;
+      } else {
+        text = "LEVEL 2 COMPLETE! Both split-lane circuits stabilized.";
+      }
     }
 
     ctx.save();

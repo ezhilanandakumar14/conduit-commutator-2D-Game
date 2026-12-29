@@ -78,11 +78,18 @@ export class SubstationEnvironment {
     const allConnected =
       commutators.length > 0 && commutators.every((c) => c.isConnected);
 
+    // Map each commutator to its lane's plasma conduits:
+    // [0]: top horizontal, [1]: bottom horizontal, [2]: right vertical, [3]: left vertical
+    const conduitStates =
+      commutators.length === 2
+        ? [cm1, cm2, cm2, cm1]
+        : [cm1 && cm2, cm3, cm2, cm1];
+
     this.renderFloor(ctx);
     this.renderPlatforms(ctx);
     this.renderTrenches(ctx);
     this.renderWires(ctx, elapsedTime, allConnected);
-    this.renderPlasmaConduits(ctx, elapsedTime, [cm1 && cm2, cm3, cm2, cm1]);
+    this.renderPlasmaConduits(ctx, elapsedTime, conduitStates);
     this.renderObstacles(ctx, elapsedTime, allConnected);
   }
 
